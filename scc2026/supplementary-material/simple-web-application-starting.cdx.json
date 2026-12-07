@@ -1,0 +1,751 @@
+{
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:257ebdae-07f5-4aa8-9d0b-49074b578107",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-08-10T06:09:58.006Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Precogly Guest Editor",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "blueprints": [
+    {
+      "bom-ref": "blueprint-simple-web-application-starting-1",
+      "name": "simple-web-application-starting",
+      "modelTypes": [
+        "data-flow"
+      ],
+      "zones": [
+        {
+          "bom-ref": "zone-simple-web-application-1",
+          "name": "Simple Web Application",
+          "type": "trust",
+          "trustLevel": 50
+        }
+      ],
+      "assets": [
+        {
+          "bom-ref": "asset-web-client-1",
+          "name": "Web Client",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-db-admin-2",
+          "name": "DB Admin",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-db-user-3",
+          "name": "DB User",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-data-4",
+          "name": "Data",
+          "type": "data-store",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-management-5",
+          "name": "Management",
+          "type": "data-store",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-logs-6",
+          "name": "Logs",
+          "type": "data-store",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-front-end-7",
+          "name": "Front End",
+          "type": "component",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-database-8",
+          "name": "Database",
+          "type": "component",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-db-admin-9",
+          "name": "DB Admin",
+          "type": "component",
+          "zone": "zone-simple-web-application-1"
+        },
+        {
+          "bom-ref": "asset-log-analysis-siem-10",
+          "name": "Log Analysis (SIEM)",
+          "type": "component"
+        }
+      ],
+      "flows": [
+        {
+          "bom-ref": "flow-admin-log-in-to-db-admin-portal-1",
+          "source": "asset-db-admin-2",
+          "destination": "asset-db-admin-9",
+          "type": "data",
+          "name": "Admin log-in to DB admin portal",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true,
+          "authenticated": true
+        },
+        {
+          "bom-ref": "flow-writes-to-db-2",
+          "source": "asset-database-8",
+          "destination": "asset-data-4",
+          "type": "data",
+          "name": "Writes to DB"
+        },
+        {
+          "bom-ref": "flow-returns-results-from-data-db-3",
+          "source": "asset-data-4",
+          "destination": "asset-database-8",
+          "type": "data",
+          "name": "Returns results from data DB"
+        },
+        {
+          "bom-ref": "flow-responds-to-administrator-4",
+          "source": "asset-management-5",
+          "destination": "asset-database-8",
+          "type": "data",
+          "name": "Responds to administrator",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-modifies-management-tier-of-application-5",
+          "source": "asset-database-8",
+          "destination": "asset-management-5",
+          "type": "data",
+          "name": "Modifies management tier of application",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-performs-db-operations-6",
+          "source": "asset-db-admin-9",
+          "destination": "asset-database-8",
+          "type": "data",
+          "name": "Performs DB operations"
+        },
+        {
+          "bom-ref": "flow-returns-results-to-user-7",
+          "source": "asset-database-8",
+          "destination": "asset-db-admin-9",
+          "type": "data",
+          "name": "Returns results to user"
+        },
+        {
+          "bom-ref": "flow-web-tier-access-db-8",
+          "source": "asset-front-end-7",
+          "destination": "asset-database-8",
+          "type": "data",
+          "name": "Web tier access DB"
+        },
+        {
+          "bom-ref": "flow-db-returns-answers-9",
+          "source": "asset-database-8",
+          "destination": "asset-front-end-7",
+          "type": "data",
+          "name": "DB returns answers"
+        },
+        {
+          "bom-ref": "flow-request-resource-10",
+          "source": "asset-web-client-1",
+          "destination": "asset-front-end-7",
+          "type": "data",
+          "name": "Request Resource",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        },
+        {
+          "bom-ref": "flow-flow-11",
+          "source": "asset-database-8",
+          "destination": "asset-logs-6",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-controls-log-access-12",
+          "source": "asset-db-admin-2",
+          "destination": "asset-log-analysis-siem-10",
+          "type": "data",
+          "name": "Controls log access",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true,
+          "authenticated": true
+        },
+        {
+          "bom-ref": "flow-reads-logs-no-modification-13",
+          "source": "asset-db-user-3",
+          "destination": "asset-log-analysis-siem-10",
+          "type": "data",
+          "name": "Reads logs (no modification)",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true,
+          "authenticated": true
+        },
+        {
+          "bom-ref": "flow-pipes-to-siem-for-analysis-14",
+          "source": "asset-logs-6",
+          "destination": "asset-log-analysis-siem-10",
+          "type": "data",
+          "name": "Pipes to SIEM for Analysis",
+          "protocols": [
+            "MQTT"
+          ],
+          "encrypted": true
+        }
+      ],
+      "visualizations": [
+        {
+          "type": "precogly-dfd",
+          "name": "simple-web-application-starting",
+          "data": {
+            "nodes": [
+              {
+                "id": "humanActor-1786336722437",
+                "type": "humanActor",
+                "position": {
+                  "x": 165,
+                  "y": 390
+                },
+                "data": {
+                  "label": "Web Client",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "trustZone-1786336733726",
+                "type": "trustZone",
+                "position": {
+                  "x": 330,
+                  "y": 30
+                },
+                "data": {
+                  "label": "Simple Web Application",
+                  "trustLevel": 50,
+                  "zoneColor": "#f97316",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786336814869.278,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 840,
+                  "height": 650
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 840,
+                "height": 650,
+                "resizing": false
+              },
+              {
+                "id": "humanActor-1786336777604-a994h",
+                "type": "humanActor",
+                "position": {
+                  "x": 1395,
+                  "y": -45
+                },
+                "data": {
+                  "label": "DB Admin",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "humanActor-1786336779498-wxm4q",
+                "type": "humanActor",
+                "position": {
+                  "x": 1575,
+                  "y": -45
+                },
+                "data": {
+                  "label": "DB User",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "datastore-1786336745256",
+                "type": "datastore",
+                "position": {
+                  "x": 45,
+                  "y": 540
+                },
+                "data": {
+                  "label": "Data",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336748202.9968,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1,
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "datastore-1786336751515-jcys7",
+                "type": "datastore",
+                "position": {
+                  "x": 555,
+                  "y": 540
+                },
+                "data": {
+                  "label": "Management",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336753978.1187,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1,
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "datastore-1786336760432-azkgq",
+                "type": "datastore",
+                "position": {
+                  "x": 615,
+                  "y": 255
+                },
+                "data": {
+                  "label": "Logs",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336763261.8923,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1,
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "process-1786336789203",
+                "type": "process",
+                "position": {
+                  "x": 45,
+                  "y": 150
+                },
+                "data": {
+                  "label": "Front End",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336791052.891,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786336805804-2s1ko",
+                "type": "process",
+                "position": {
+                  "x": 300,
+                  "y": 120
+                },
+                "data": {
+                  "label": "Database",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336807969.6277,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786336810913-v4ojr",
+                "type": "process",
+                "position": {
+                  "x": 555,
+                  "y": 90
+                },
+                "data": {
+                  "label": "DB Admin",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336814869.7578,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786336733726",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786340429448-sdlvp",
+                "type": "process",
+                "position": {
+                  "x": 1440,
+                  "y": 330
+                },
+                "data": {
+                  "label": "Log Analysis (SIEM)",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "lockAnimationKey": 1786336814869.7578,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "zIndex": 1
+              }
+            ],
+            "edges": [
+              {
+                "id": "edge-1786336820997",
+                "source": "humanActor-1786336777604-a994h",
+                "target": "process-1786336810913-v4ojr",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Admin log-in to DB admin portal",
+                  "encrypted": true,
+                  "authenticated": true,
+                  "protocol": "HTTPS",
+                  "hasSensitiveData": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337111347",
+                "source": "process-1786336805804-2s1ko",
+                "target": "datastore-1786336745256",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Writes to DB",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337113214",
+                "source": "datastore-1786336745256",
+                "target": "process-1786336805804-2s1ko",
+                "sourceHandle": "right-source",
+                "targetHandle": "bottom-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Returns results from data DB",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337116305",
+                "source": "datastore-1786336751515-jcys7",
+                "target": "process-1786336805804-2s1ko",
+                "sourceHandle": "left-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Responds to administrator",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337126037",
+                "source": "process-1786336805804-2s1ko",
+                "target": "datastore-1786336751515-jcys7",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Modifies management tier of application",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337128783",
+                "source": "process-1786336810913-v4ojr",
+                "target": "process-1786336805804-2s1ko",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Performs DB operations",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337131325",
+                "source": "process-1786336805804-2s1ko",
+                "target": "process-1786336810913-v4ojr",
+                "sourceHandle": "top-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Returns results to user",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337133350",
+                "source": "process-1786336789203",
+                "target": "process-1786336805804-2s1ko",
+                "sourceHandle": "top-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Web tier access DB",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337136299",
+                "source": "process-1786336805804-2s1ko",
+                "target": "process-1786336789203",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "DB returns answers",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337141245",
+                "source": "humanActor-1786336722437",
+                "target": "process-1786336789203",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Request Resource",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786337159631",
+                "source": "process-1786336805804-2s1ko",
+                "target": "datastore-1786336760432-azkgq",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786340884900",
+                "source": "humanActor-1786336777604-a994h",
+                "target": "process-1786340429448-sdlvp",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Controls log access",
+                  "encrypted": true,
+                  "authenticated": true,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786340886957",
+                "source": "humanActor-1786336779498-wxm4q",
+                "target": "process-1786340429448-sdlvp",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Reads logs (no modification)",
+                  "encrypted": true,
+                  "authenticated": true,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786340890922",
+                "source": "datastore-1786336760432-azkgq",
+                "target": "process-1786340429448-sdlvp",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Pipes to SIEM for Analysis",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "MQTT"
+                },
+                "selected": false
+              }
+            ],
+            "notationStyle": "dfd3",
+            "systemContext": {
+              "session": {
+                "facilitator": "",
+                "participants": [],
+                "meetingDate": ""
+              },
+              "systemInfo": {
+                "description": "",
+                "criticality": "medium"
+              },
+              "dataAssets": [],
+              "assumptions": [],
+              "outOfScopeItems": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
