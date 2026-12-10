@@ -1,0 +1,908 @@
+{
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:a4b57815-c03c-4f68-8d77-b6adb6219a88",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-08-15T13:52:32.460Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Precogly Guest Editor",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "blueprints": [
+    {
+      "bom-ref": "blueprint-multi-agent-system-for-scc-1",
+      "name": "Multi-Agent System for SCC",
+      "modelTypes": [
+        "data-flow"
+      ],
+      "zones": [
+        {
+          "bom-ref": "zone-agentic-system-1",
+          "name": "Agentic System",
+          "type": "trust",
+          "trustLevel": 25
+        },
+        {
+          "bom-ref": "zone-long-term-data-stores-2",
+          "name": "Long-Term Data Stores",
+          "type": "trust",
+          "trustLevel": 70
+        },
+        {
+          "bom-ref": "zone-reimbursement-web-application-portal-3",
+          "name": "Reimbursement Web Application Portal",
+          "type": "trust",
+          "trustLevel": 25
+        }
+      ],
+      "assets": [
+        {
+          "bom-ref": "asset-human-in-the-loop-1",
+          "name": "Human-in-the-loop",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-human-submission-2",
+          "name": "Human Submission",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-aws-langfuse-3",
+          "name": "AWS LangFuse",
+          "type": "system"
+        },
+        {
+          "bom-ref": "asset-long-term-memory-4",
+          "name": "Long-Term Memory",
+          "type": "data-store",
+          "zone": "zone-long-term-data-stores-2"
+        },
+        {
+          "bom-ref": "asset-execution-agents-5",
+          "name": "Execution Agents",
+          "type": "component",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-decision-making-agent-6",
+          "name": "Decision-Making Agent",
+          "type": "component",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-policy-validation-agent-7",
+          "name": "Policy Validation Agent",
+          "type": "component",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-short-term-memory-8",
+          "name": "Short-Term Memory",
+          "type": "data-store",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-expense-policy-database-9",
+          "name": "Expense Policy Database",
+          "type": "data-store",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-ocr-agent-10",
+          "name": "OCR Agent",
+          "type": "component",
+          "zone": "zone-agentic-system-1"
+        },
+        {
+          "bom-ref": "asset-finance-system-11",
+          "name": "Finance System",
+          "type": "data-store",
+          "zone": "zone-long-term-data-stores-2"
+        },
+        {
+          "bom-ref": "asset-web-portal-12",
+          "name": "Web Portal",
+          "type": "component",
+          "zone": "zone-reimbursement-web-application-portal-3"
+        }
+      ],
+      "flows": [
+        {
+          "bom-ref": "flow-flow-1",
+          "source": "asset-ocr-agent-10",
+          "destination": "asset-policy-validation-agent-7",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-2",
+          "source": "asset-policy-validation-agent-7",
+          "destination": "asset-decision-making-agent-6",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-3",
+          "source": "asset-expense-policy-database-9",
+          "destination": "asset-policy-validation-agent-7",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-4",
+          "source": "asset-policy-validation-agent-7",
+          "destination": "asset-expense-policy-database-9",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-5",
+          "source": "asset-decision-making-agent-6",
+          "destination": "asset-short-term-memory-8",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-6",
+          "source": "asset-short-term-memory-8",
+          "destination": "asset-decision-making-agent-6",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-7",
+          "source": "asset-decision-making-agent-6",
+          "destination": "asset-long-term-memory-4",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-8",
+          "source": "asset-long-term-memory-4",
+          "destination": "asset-decision-making-agent-6",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-9",
+          "source": "asset-decision-making-agent-6",
+          "destination": "asset-human-in-the-loop-1",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-10",
+          "source": "asset-human-in-the-loop-1",
+          "destination": "asset-execution-agents-5",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-11",
+          "source": "asset-execution-agents-5",
+          "destination": "asset-finance-system-11",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-12",
+          "source": "asset-execution-agents-5",
+          "destination": "asset-aws-langfuse-3",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-13",
+          "source": "asset-web-portal-12",
+          "destination": "asset-ocr-agent-10",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-14",
+          "source": "asset-human-submission-2",
+          "destination": "asset-web-portal-12",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-15",
+          "source": "asset-execution-agents-5",
+          "destination": "asset-web-portal-12",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-16",
+          "source": "asset-decision-making-agent-6",
+          "destination": "asset-aws-langfuse-3",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-17",
+          "source": "asset-policy-validation-agent-7",
+          "destination": "asset-aws-langfuse-3",
+          "type": "data"
+        },
+        {
+          "bom-ref": "flow-flow-18",
+          "source": "asset-ocr-agent-10",
+          "destination": "asset-aws-langfuse-3",
+          "type": "data"
+        }
+      ],
+      "visualizations": [
+        {
+          "type": "precogly-dfd",
+          "name": "Multi-Agent System for SCC",
+          "data": {
+            "nodes": [
+              {
+                "id": "humanActor-1786801231229",
+                "type": "humanActor",
+                "position": {
+                  "x": 1215,
+                  "y": 600
+                },
+                "data": {
+                  "label": "Human-in-the-loop",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "humanActor-1786801535761",
+                "type": "humanActor",
+                "position": {
+                  "x": -75,
+                  "y": -135
+                },
+                "data": {
+                  "label": "Human Submission",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": true,
+                "dragging": false
+              },
+              {
+                "id": "trustZone-1786801603802",
+                "type": "trustZone",
+                "position": {
+                  "x": 75,
+                  "y": 75
+                },
+                "data": {
+                  "label": "Agentic System",
+                  "trustLevel": 25,
+                  "zoneColor": "#ef4444",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786801679499.521,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 1590,
+                  "height": 290
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 1590,
+                "height": 290,
+                "resizing": false
+              },
+              {
+                "id": "trustZone-1786801641677",
+                "type": "trustZone",
+                "position": {
+                  "x": 795,
+                  "y": 420
+                },
+                "data": {
+                  "label": "Long-Term Data Stores",
+                  "trustLevel": 70,
+                  "zoneColor": "#ef4444",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786801687179.979,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 855,
+                  "height": 150
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 855,
+                "height": 150,
+                "resizing": false
+              },
+              {
+                "id": "systemActor-1786801764047",
+                "type": "systemActor",
+                "position": {
+                  "x": 1455,
+                  "y": -510
+                },
+                "data": {
+                  "label": "AWS LangFuse",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 90
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 90
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "trustZone-1786801838990-vehpp",
+                "type": "trustZone",
+                "position": {
+                  "x": 75,
+                  "y": -180
+                },
+                "data": {
+                  "label": "Reimbursement Web Application Portal",
+                  "trustLevel": 25,
+                  "zoneColor": "#ef4444",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786801842700.4807,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 1590,
+                  "height": 185
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 1590,
+                "height": 185,
+                "resizing": false
+              },
+              {
+                "id": "datastore-1786801256568",
+                "type": "datastore",
+                "position": {
+                  "x": 60,
+                  "y": 30
+                },
+                "data": {
+                  "label": "Long-Term Memory",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801645290.6086
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801641677",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786801247201-xmnzj",
+                "type": "process",
+                "position": {
+                  "x": 1350,
+                  "y": 45
+                },
+                "data": {
+                  "label": "Execution Agents",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801610674.698
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786801247397-l1mvl",
+                "type": "process",
+                "position": {
+                  "x": 645,
+                  "y": 45
+                },
+                "data": {
+                  "label": "Decision-Making Agent",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801610674.3245
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786801247565-aay6d",
+                "type": "process",
+                "position": {
+                  "x": 330,
+                  "y": 45
+                },
+                "data": {
+                  "label": "Policy Validation Agent",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801610674.5112
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "datastore-1786801256091",
+                "type": "datastore",
+                "position": {
+                  "x": 495,
+                  "y": 210
+                },
+                "data": {
+                  "label": "Short-Term Memory",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801610674.6702
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "datastore-1786801257733",
+                "type": "datastore",
+                "position": {
+                  "x": 210,
+                  "y": 210
+                },
+                "data": {
+                  "label": "Expense Policy Database",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801610674.4019
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": true,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786801244071",
+                "type": "process",
+                "position": {
+                  "x": 60,
+                  "y": 45
+                },
+                "data": {
+                  "label": "OCR Agent",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801605587.4722
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801603802",
+                "zIndex": 1
+              },
+              {
+                "id": "datastore-1786801675815-nxdqz",
+                "type": "datastore",
+                "position": {
+                  "x": 630,
+                  "y": 30
+                },
+                "data": {
+                  "label": "Finance System",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801687179.6665
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801641677",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786801819073-90e6d",
+                "type": "process",
+                "position": {
+                  "x": 60,
+                  "y": 75
+                },
+                "data": {
+                  "label": "Web Portal",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786801842700.6982
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786801838990-vehpp",
+                "zIndex": 1
+              }
+            ],
+            "edges": [
+              {
+                "id": "edge-1786801349153",
+                "source": "process-1786801244071",
+                "target": "process-1786801247565-aay6d",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801351591",
+                "source": "process-1786801247565-aay6d",
+                "target": "process-1786801247397-l1mvl",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801468686",
+                "source": "datastore-1786801257733",
+                "target": "process-1786801247565-aay6d",
+                "sourceHandle": "right-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786801476741",
+                "source": "process-1786801247565-aay6d",
+                "target": "datastore-1786801257733",
+                "sourceHandle": "left-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786801553296",
+                "source": "process-1786801247397-l1mvl",
+                "target": "datastore-1786801256091",
+                "sourceHandle": "left-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801556863",
+                "source": "datastore-1786801256091",
+                "target": "process-1786801247397-l1mvl",
+                "sourceHandle": "right-source",
+                "targetHandle": "bottom-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801566595",
+                "source": "process-1786801247397-l1mvl",
+                "target": "datastore-1786801256568",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801575252",
+                "source": "datastore-1786801256568",
+                "target": "process-1786801247397-l1mvl",
+                "sourceHandle": "top-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801592833",
+                "source": "process-1786801247397-l1mvl",
+                "target": "humanActor-1786801231229",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801594403",
+                "source": "humanActor-1786801231229",
+                "target": "process-1786801247201-xmnzj",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801708217",
+                "source": "process-1786801247201-xmnzj",
+                "target": "datastore-1786801675815-nxdqz",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801775074",
+                "source": "process-1786801247201-xmnzj",
+                "target": "systemActor-1786801764047",
+                "sourceHandle": "top-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801827413",
+                "source": "process-1786801819073-90e6d",
+                "target": "process-1786801244071",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "top-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801830959",
+                "source": "humanActor-1786801535761",
+                "target": "process-1786801819073-90e6d",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801865053",
+                "source": "process-1786801247201-xmnzj",
+                "target": "process-1786801819073-90e6d",
+                "sourceHandle": "top-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801904738",
+                "source": "process-1786801247397-l1mvl",
+                "target": "systemActor-1786801764047",
+                "sourceHandle": "top-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801907330",
+                "source": "process-1786801247565-aay6d",
+                "target": "systemActor-1786801764047",
+                "sourceHandle": "top-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              },
+              {
+                "id": "edge-1786801911378",
+                "source": "process-1786801244071",
+                "target": "systemActor-1786801764047",
+                "sourceHandle": "top-source",
+                "targetHandle": "bottom-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "",
+                  "encrypted": false,
+                  "authenticated": false
+                }
+              }
+            ],
+            "notationStyle": "dfd3",
+            "systemContext": {
+              "session": {
+                "facilitator": "",
+                "participants": [],
+                "meetingDate": ""
+              },
+              "systemInfo": {
+                "description": "",
+                "criticality": "medium"
+              },
+              "dataAssets": [],
+              "assumptions": [],
+              "outOfScopeItems": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2903 @@
+{
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:b8c02bec-0708-40c7-b2a1-ca716d99e0a6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T11:44:47.508623+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Precogly",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "email": "admin@precogly.dev"
+      }
+    ]
+  },
+  "blueprints": [
+    {
+      "bom-ref": "blueprint-online-payments-processing-platform-1",
+      "name": "Online Payments Processing Platform",
+      "modelTypes": [
+        "data-flow"
+      ],
+      "description": "This threat model has been provided by the OWASP Threat Model Cookbook: threat-model-cookbook/Flow Diagram/payment",
+      "assets": [
+        {
+          "bom-ref": "asset-customer-1",
+          "name": "Customer",
+          "type": "actor",
+          "description": "Customer imported from the OWASP Threat Dragon model.",
+          "zone": "zone-external-untrusted-2",
+          "interfaces": [
+            "HTTPS",
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "asset-customer-client-2",
+          "name": "Customer Client",
+          "type": "component",
+          "description": "Customer Client imported from the OWASP Threat Dragon model.",
+          "zone": "zone-customer-internet-1",
+          "interfaces": [
+            "HTTPS",
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "asset-merchant-web-server-3",
+          "name": "Merchant Web Server",
+          "type": "component",
+          "description": "Merchant Web Server imported from the OWASP Threat Dragon model.",
+          "zone": "zone-merchant-web-3",
+          "interfaces": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "asset-stripe-api-service-4",
+          "name": "Stripe API service",
+          "type": "component",
+          "description": "Stripe API service imported from the OWASP Threat Dragon model.",
+          "zone": "zone-stripe-web-4",
+          "interfaces": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "asset-stripe-payment-service-5",
+          "name": "Stripe Payment Service",
+          "type": "component",
+          "description": "Stripe Payment Service imported from the OWASP Threat Dragon model.",
+          "zone": "zone-stripe-web-4",
+          "interfaces": [
+            "unspecified"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "bom-ref": "zone-customer-internet-1",
+          "name": "Customer / Internet",
+          "type": "trust",
+          "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+          "trustLevel": 10
+        },
+        {
+          "bom-ref": "zone-external-untrusted-2",
+          "name": "External / Untrusted",
+          "type": "trust",
+          "description": "Synthetic zone added during conversion for elements outside explicit Threat Dragon trust boundaries.",
+          "trustLevel": 5
+        },
+        {
+          "bom-ref": "zone-merchant-web-3",
+          "name": "Merchant / Web",
+          "type": "trust",
+          "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+          "trustLevel": 50
+        },
+        {
+          "bom-ref": "zone-stripe-web-4",
+          "name": "Stripe / Web",
+          "type": "trust",
+          "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+          "trustLevel": 35
+        }
+      ],
+      "flows": [
+        {
+          "bom-ref": "flow-1-customer-logs-into-the-merchant-site-1",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(1) Customer logs into the merchant site",
+          "description": "OAuth",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-2-customer-proceeds-to-payment-page-to-m-2",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(2) Customer proceeds to payment page to make a purchase",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-7-customer-provides-card-details-and-fin-3",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(7) Customer provides card details and finalizes payment",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-1-customer-logs-into-the-merchant-site-4",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(1) Customer logs into the merchant site",
+          "description": "OAuth",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-2-customer-proceeds-to-payment-page-to-m-5",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(2) Customer proceeds to payment page to make a purchase",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-7-customer-provides-card-details-and-fin-6",
+          "source": "asset-customer-1",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(7) Customer provides card details and finalizes payment",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-3-customer-client-sends-order-intent-inc-7",
+          "source": "asset-customer-client-2",
+          "destination": "asset-merchant-web-server-3",
+          "type": "data",
+          "name": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-3-customer-client-sends-order-intent-inc-8",
+          "source": "asset-customer-client-2",
+          "destination": "asset-merchant-web-server-3",
+          "type": "data",
+          "name": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-8-customer-client-send-stripe-econfirmca-9",
+          "source": "asset-customer-client-2",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(8) Customer Client send Stripe e.ConfirmCardPayment()",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-8-customer-client-send-stripe-econfirmca-10",
+          "source": "asset-customer-client-2",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(8) Customer Client send Stripe e.ConfirmCardPayment()",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-3-customer-client-sends-order-intent-inc-11",
+          "source": "asset-merchant-web-server-3",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client (return)",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-3-customer-client-sends-order-intent-inc-12",
+          "source": "asset-merchant-web-server-3",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client (return)",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-4-merchant-sends-order-information-inc-a-13",
+          "source": "asset-merchant-web-server-3",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(4) Merchant sends order information inc amount and currency",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-4-merchant-sends-order-information-inc-a-14",
+          "source": "asset-merchant-web-server-3",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(4) Merchant sends order information inc amount and currency",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-11-return-the-paymentintent-with-status-15",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(11) Return the PaymentIntent with status",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-11-return-the-paymentintent-with-status-16",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-customer-client-2",
+          "type": "data",
+          "name": "(11) Return the PaymentIntent with status",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-5-return-paymentintent-to-the-merchant-17",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-merchant-web-server-3",
+          "type": "data",
+          "name": "(5) Return PaymentIntent to the Merchant",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-5-return-paymentintent-to-the-merchant-18",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-merchant-web-server-3",
+          "type": "data",
+          "name": "(5) Return PaymentIntent to the Merchant",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-9-attempt-payment-19",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-stripe-payment-service-5",
+          "type": "data",
+          "name": "(9) Attempt payment",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-9-attempt-payment-20",
+          "source": "asset-stripe-api-service-4",
+          "destination": "asset-stripe-payment-service-5",
+          "type": "data",
+          "name": "(9) Attempt payment",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-10-payment-response-21",
+          "source": "asset-stripe-payment-service-5",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(10) Payment Response",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-10-payment-response-22",
+          "source": "asset-stripe-payment-service-5",
+          "destination": "asset-stripe-api-service-4",
+          "type": "data",
+          "name": "(10) Payment Response",
+          "description": "Data flow imported from the OWASP Threat Dragon model.",
+          "protocols": [
+            "unspecified"
+          ]
+        }
+      ],
+      "visualizations": [
+        {
+          "type": "precogly-dfd",
+          "name": "Online Payments Processing Platform",
+          "diagramType": "level1",
+          "data": {
+            "edges": [
+              {
+                "id": "edge-1-1-customer-logs-into-the-merchant-site",
+                "data": {
+                  "label": "(1) Customer logs into the merchant site",
+                  "protocol": "HTTPS",
+                  "encrypted": false,
+                  "dataflow_id": 980,
+                  "description": "OAuth",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "humanActor-customer-1",
+                "target": "process-customer-client-2",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-2-2-customer-proceeds-to-payment-page-to-make-a-purchase",
+                "data": {
+                  "label": "(2) Customer proceeds to payment page to make a purchase",
+                  "protocol": "HTTPS",
+                  "encrypted": false,
+                  "dataflow_id": 981,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "humanActor-customer-1",
+                "target": "process-customer-client-2",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-3-7-customer-provides-card-details-and-finalizes-payment",
+                "data": {
+                  "label": "(7) Customer provides card details and finalizes payment",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 982,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "humanActor-customer-1",
+                "target": "process-customer-client-2",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-4-3-customer-client-sends-order-intent-including-order-amount-6-return-pay",
+                "data": {
+                  "label": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 983,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-customer-client-2",
+                "target": "process-merchant-web-server-3",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-4-return-3-customer-client-sends-order-intent-including-order-amount-6-return-pay",
+                "data": {
+                  "label": "(3) Customer Client sends order intent including order amount (6) Return PaymentIntent to the Customer Client (return)",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 984,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-merchant-web-server-3",
+                "target": "process-customer-client-2",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-5-9-attempt-payment",
+                "data": {
+                  "label": "(9) Attempt payment",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 985,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-stripe-api-service-4",
+                "target": "process-stripe-payment-service-5",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-6-10-payment-response",
+                "data": {
+                  "label": "(10) Payment Response",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 986,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-stripe-payment-service-5",
+                "target": "process-stripe-api-service-4",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-7-11-return-the-paymentintent-with-status",
+                "data": {
+                  "label": "(11) Return the PaymentIntent with status",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 987,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-stripe-api-service-4",
+                "target": "process-customer-client-2",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-8-8-customer-client-send-stripe-e-confirmcardpayment",
+                "data": {
+                  "label": "(8) Customer Client send Stripe e.ConfirmCardPayment()",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 988,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-customer-client-2",
+                "target": "process-stripe-api-service-4",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-9-5-return-paymentintent-to-the-merchant",
+                "data": {
+                  "label": "(5) Return PaymentIntent to the Merchant",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 989,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-stripe-api-service-4",
+                "target": "process-merchant-web-server-3",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              },
+              {
+                "id": "edge-10-4-merchant-sends-order-information-inc-amount-and-currency",
+                "data": {
+                  "label": "(4) Merchant sends order information inc amount and currency",
+                  "protocol": "unspecified",
+                  "encrypted": false,
+                  "dataflow_id": 990,
+                  "description": "Data flow imported from the OWASP Threat Dragon model.",
+                  "authenticated": false,
+                  "has_sensitive_data": false
+                },
+                "type": "dataFlow",
+                "source": "process-merchant-web-server-3",
+                "target": "process-stripe-api-service-4",
+                "animated": true,
+                "selected": false,
+                "source_handle": "right-source",
+                "target_handle": "left-target"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "trustZone-external-untrusted",
+                "data": {
+                  "label": "External / Untrusted",
+                  "zone_color": "#fecaca",
+                  "description": "Synthetic zone added during conversion for elements outside explicit Threat Dragon trust boundaries.",
+                  "trust_level": 5,
+                  "trust_zone_id": 216,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "receive_child_animation_key": 1792945910955.0251
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 210,
+                  "height": 140
+                },
+                "width": 210,
+                "height": 140,
+                "dragging": false,
+                "measured": {
+                  "width": 210,
+                  "height": 140
+                },
+                "position": {
+                  "x": 410,
+                  "y": 80
+                },
+                "selected": false
+              },
+              {
+                "id": "trustZone-customer-internet",
+                "data": {
+                  "label": "Customer / Internet",
+                  "zone_color": "#fecaca",
+                  "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+                  "trust_level": 10,
+                  "trust_zone_id": 217,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "receive_child_animation_key": 1792945953586.894
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 310,
+                  "height": 200
+                },
+                "width": 310,
+                "height": 200,
+                "dragging": false,
+                "measured": {
+                  "width": 310,
+                  "height": 200
+                },
+                "position": {
+                  "x": 360,
+                  "y": 325.0000000000001
+                },
+                "selected": false
+              },
+              {
+                "id": "trustZone-merchant-web",
+                "data": {
+                  "label": "Merchant / Web",
+                  "zone_color": "#bfdbfe",
+                  "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+                  "trust_level": 50,
+                  "trust_zone_id": 218,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "receive_child_animation_key": 1792945953586.2039
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 220,
+                  "height": 210
+                },
+                "width": 340,
+                "height": 270,
+                "dragging": false,
+                "measured": {
+                  "width": 340,
+                  "height": 270
+                },
+                "position": {
+                  "x": 20,
+                  "y": 620.0000000000045
+                },
+                "resizing": false,
+                "selected": false
+              },
+              {
+                "id": "trustZone-stripe-web",
+                "data": {
+                  "label": "Stripe / Web",
+                  "zone_color": "#fde68a",
+                  "description": "Trust zone preserved from the OWASP Threat Dragon model.",
+                  "trust_level": 35,
+                  "trust_zone_id": 219,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 380,
+                  "height": 410
+                },
+                "width": 380,
+                "height": 410,
+                "dragging": false,
+                "measured": {
+                  "width": 380,
+                  "height": 410
+                },
+                "position": {
+                  "x": 825,
+                  "y": 630
+                },
+                "selected": false
+              },
+              {
+                "id": "process-customer-client-2",
+                "data": {
+                  "label": "Customer Client",
+                  "description": "Customer Client imported from the OWASP Threat Dragon model.",
+                  "component_id": 727,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "lock_animation_key": 1792945953586.6724
+                },
+                "type": "process",
+                "style": {
+                  "width": 250,
+                  "height": 70
+                },
+                "z_index": 1,
+                "dragging": false,
+                "measured": {
+                  "width": 250,
+                  "height": 70
+                },
+                "position": {
+                  "x": 30,
+                  "y": 49.999999999999886
+                },
+                "selected": false,
+                "parent_id": "trustZone-customer-internet"
+              },
+              {
+                "id": "process-merchant-web-server-3",
+                "data": {
+                  "label": "Merchant Web Server",
+                  "description": "Merchant Web Server imported from the OWASP Threat Dragon model.",
+                  "component_id": 728,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "lock_animation_key": 1792945953586.151
+                },
+                "type": "process",
+                "style": {
+                  "width": 250,
+                  "height": 70
+                },
+                "z_index": 1,
+                "dragging": false,
+                "measured": {
+                  "width": 250,
+                  "height": 70
+                },
+                "position": {
+                  "x": 45,
+                  "y": 50.00000000000023
+                },
+                "selected": false,
+                "parent_id": "trustZone-merchant-web"
+              },
+              {
+                "id": "humanActor-customer-1",
+                "data": {
+                  "label": "Customer",
+                  "description": "Customer imported from the OWASP Threat Dragon model.",
+                  "component_id": 726,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false,
+                  "lock_animation_key": 1792945910955.2603
+                },
+                "type": "humanActor",
+                "style": {
+                  "width": 130,
+                  "height": 60
+                },
+                "z_index": 1,
+                "dragging": false,
+                "measured": {
+                  "width": 130,
+                  "height": 60
+                },
+                "position": {
+                  "x": 40,
+                  "y": 40
+                },
+                "selected": false,
+                "parent_id": "trustZone-external-untrusted"
+              },
+              {
+                "id": "process-stripe-api-service-4",
+                "data": {
+                  "label": "Stripe API service",
+                  "description": "Stripe API service imported from the OWASP Threat Dragon model.",
+                  "component_id": 729,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false
+                },
+                "type": "process",
+                "style": {
+                  "width": 250,
+                  "height": 70
+                },
+                "z_index": 1,
+                "dragging": false,
+                "measured": {
+                  "width": 250,
+                  "height": 70
+                },
+                "position": {
+                  "x": 60,
+                  "y": 45
+                },
+                "selected": false,
+                "parent_id": "trustZone-stripe-web"
+              },
+              {
+                "id": "process-stripe-payment-service-5",
+                "data": {
+                  "label": "Stripe Payment Service",
+                  "description": "Stripe Payment Service imported from the OWASP Threat Dragon model.",
+                  "component_id": 730,
+                  "is_inline_editing": false,
+                  "is_newly_inserted": false
+                },
+                "type": "process",
+                "style": {
+                  "width": 250,
+                  "height": 70
+                },
+                "z_index": 1,
+                "dragging": false,
+                "measured": {
+                  "width": 250,
+                  "height": 70
+                },
+                "position": {
+                  "x": 60,
+                  "y": 270
+                },
+                "selected": false,
+                "parent_id": "trustZone-stripe-web"
+              }
+            ],
+            "notation_style": "dfd3"
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "bom-ref": "control-control-1",
+      "name": "Mitigate: Browser-side script compromise could skim card data",
+      "status": "recommended",
+      "description": "Use provider-hosted payment Elements or iframes so raw PAN is not exposed to merchant code; enforce a strict Content Security Policy and Trusted Types; minimize and integrity-pin third-party scripts; monitor client-side changes; and avoid handling or logging raw card data.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-customer-client-2"
+      ]
+    },
+    {
+      "bom-ref": "control-control-2",
+      "name": "Mitigate: Injected client code could alter payment details or destination",
+      "status": "recommended",
+      "description": "Prevent XSS with output encoding and strict input handling; enforce CSP and Trusted Types; isolate provider payment UI; show authoritative amount, currency and merchant identity in the protected confirmation experience; and verify all transaction details server-side.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-customer-client-2"
+      ]
+    },
+    {
+      "bom-ref": "control-control-3",
+      "name": "Mitigate: OAuth login or session could be bound to the wrong user",
+      "status": "recommended",
+      "description": "Use Authorization Code with PKCE; exact redirect allowlists; state and nonce validation; one-time short-lived codes; server-side token signature, issuer, audience and expiry validation; Secure/HttpOnly/SameSite cookies; and session rotation after login.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-1-customer-logs-into-the-merchant-site-1"
+      ]
+    },
+    {
+      "bom-ref": "control-control-4",
+      "name": "Mitigate: OAuth tokens or session identifiers could be exposed in transit",
+      "status": "recommended",
+      "description": "Enforce modern HTTPS with HSTS, certificate and hostname validation, Secure cookies and no plaintext fallback; keep tokens out of URLs and referrers where possible; use short-lived one-time codes; and correct the diagram flag after verification.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-1-customer-logs-into-the-merchant-site-1"
+      ]
+    },
+    {
+      "bom-ref": "control-control-5",
+      "name": "Mitigate: Card details could be disclosed during entry or confirmation",
+      "status": "recommended",
+      "description": "Use a genuine provider-hosted payment field over HTTPS; clearly bind the frame origin; prevent clickjacking; enforce CSP and Trusted Types; minimize merchant script access; never log card data; and provide customer-visible merchant and amount confirmation.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-7-customer-provides-card-details-and-fin-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-6",
+      "name": "Mitigate: Client-controlled amount or order data could reduce the payment",
+      "status": "recommended",
+      "description": "Derive price, tax, discount and currency server-side from authoritative catalog and order data; bind the PaymentIntent to authenticated customer and order IDs; validate inventory and allowed currency; and never trust client-calculated totals.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-3-customer-client-sends-order-intent-inc-12",
+        "flow-3-customer-client-sends-order-intent-inc-8"
+      ]
+    },
+    {
+      "bom-ref": "control-control-7",
+      "name": "Mitigate: PaymentIntent or client secret could leak through the browser",
+      "status": "recommended",
+      "description": "Return only fields needed by the provider SDK; keep secrets out of URLs and persistent storage; redact logs and telemetry; set restrictive Referrer-Policy and cache controls; constrain CORS; and expire or cancel abandoned intents.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-3-customer-client-sends-order-intent-inc-12",
+        "flow-3-customer-client-sends-order-intent-inc-8"
+      ]
+    },
+    {
+      "bom-ref": "control-control-8",
+      "name": "Mitigate: Order or PaymentIntent messages could be intercepted or changed",
+      "status": "recommended",
+      "description": "Require HTTPS with HSTS, certificate and hostname validation, Secure cookies and no plaintext fallback; minimize the response; keep client secrets out of logs and URLs; and update the model metadata only after verification.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-3-customer-client-sends-order-intent-inc-12",
+        "flow-3-customer-client-sends-order-intent-inc-8"
+      ]
+    },
+    {
+      "bom-ref": "control-control-9",
+      "name": "Mitigate: Replayed order-intent requests could create duplicate payment attempts",
+      "status": "recommended",
+      "description": "Use authenticated order identifiers and provider idempotency keys; make create-intent operations idempotent; reject invalid state transitions; bound retries with backoff; rate-limit callers; and clean up abandoned intents.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-3-customer-client-sends-order-intent-inc-12",
+        "flow-3-customer-client-sends-order-intent-inc-8"
+      ]
+    },
+    {
+      "bom-ref": "control-control-10",
+      "name": "Mitigate: Repeated payment attempts could create duplicate charges",
+      "status": "recommended",
+      "description": "Use a provider-wide idempotency key and immutable intent identifier; enforce atomic state transitions; deduplicate at the payment-service boundary; make retries state-aware with backoff; and reconcile ambiguous outcomes before retrying.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-9-attempt-payment-19"
+      ]
+    },
+    {
+      "bom-ref": "control-control-11",
+      "name": "Mitigate: Internal payment request details could be altered",
+      "status": "recommended",
+      "description": "Use authenticated encrypted service-to-service transport and workload identity; authorize operations by service role; integrity-bind amount, currency, merchant and intent ID; reject unexpected state; restrict network access; and log the authenticated caller.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-9-attempt-payment-19"
+      ]
+    },
+    {
+      "bom-ref": "control-control-12",
+      "name": "Mitigate: Forged payment response could mark a failed payment successful",
+      "status": "recommended",
+      "description": "Use mutual workload authentication and encrypted transport; bind responses to the exact intent, attempt and request nonce; enforce one-way state transitions; deduplicate responses; treat ambiguous results as pending; and reconcile with the authoritative processor before fulfillment.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-10-payment-response-22"
+      ]
+    },
+    {
+      "bom-ref": "control-control-13",
+      "name": "Mitigate: Payment response data could be disclosed internally",
+      "status": "recommended",
+      "description": "Encrypt service-to-service traffic; minimize response fields; use least-privilege workload identities and network policy; redact telemetry; restrict tracing access; and apply appropriate retention.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-10-payment-response-22"
+      ]
+    },
+    {
+      "bom-ref": "control-control-14",
+      "name": "Mitigate: Client-visible payment status could be forged or stale",
+      "status": "recommended",
+      "description": "Treat the client response as display-only; have the merchant verify the expected intent server-side or through a signed, replay-protected webhook; validate amount, currency, merchant account, metadata and terminal state; and deduplicate events before fulfillment.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-11-return-the-paymentintent-with-status-16"
+      ]
+    },
+    {
+      "bom-ref": "control-control-15",
+      "name": "Mitigate: Payment status response could leak transaction information",
+      "status": "recommended",
+      "description": "Use HTTPS and restrictive CORS; return only necessary fields; never include server secrets; keep client secrets out of URLs and persistent storage; redact logs; set no-store cache controls; and verify the requesting client is bound to the intent.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-11-return-the-paymentintent-with-status-16"
+      ]
+    },
+    {
+      "bom-ref": "control-control-16",
+      "name": "Mitigate: PaymentIntent reference or client secret could be substituted or replayed",
+      "status": "recommended",
+      "description": "Use narrowly scoped client secrets; bind the intent to the authenticated customer and merchant order; display authoritative merchant, amount and currency before confirmation; enforce valid one-way state transitions; use idempotency; and never treat client possession as proof of payment.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-8-customer-client-send-stripe-econfirmca-10"
+      ]
+    },
+    {
+      "bom-ref": "control-control-17",
+      "name": "Mitigate: Card confirmation data could be exposed in transit",
+      "status": "recommended",
+      "description": "Use the official provider SDK over certificate-validated HTTPS; enforce HSTS and secure browser context; never send card data to merchant endpoints; prevent plaintext fallback; minimize telemetry; and close or downgrade this threat only after transport controls are verified.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-8-customer-client-send-stripe-econfirmca-10"
+      ]
+    },
+    {
+      "bom-ref": "control-control-18",
+      "name": "Mitigate: Returned PaymentIntent could be spoofed or substituted",
+      "status": "recommended",
+      "description": "Use certificate-validated HTTPS; validate response schema and Stripe account; match the returned intent to the authenticated request and merchant order; verify amount, currency and metadata; avoid trusting network-only source identity; and log correlation IDs.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-5-return-paymentintent-to-the-merchant-18"
+      ]
+    },
+    {
+      "bom-ref": "control-control-19",
+      "name": "Mitigate: PaymentIntent response could disclose sensitive transaction data",
+      "status": "recommended",
+      "description": "Use TLS; minimize requested and persisted fields; redact client secrets and identifiers from logs and traces; restrict debugging; protect caches; and apply least privilege to observability systems.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-5-return-paymentintent-to-the-merchant-18"
+      ]
+    },
+    {
+      "bom-ref": "control-control-20",
+      "name": "Mitigate: Stolen merchant API credential could impersonate the merchant",
+      "status": "recommended",
+      "description": "Use certificate-validated TLS; keep restricted, rotated API keys in a secret manager; never expose server keys to the browser; separate environments and accounts; restrict egress where practical; and monitor key use by source, operation and volume.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-4-merchant-sends-order-information-inc-a-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-21",
+      "name": "Mitigate: Amount, currency, or order metadata could be altered before Stripe",
+      "status": "recommended",
+      "description": "Use HTTPS with strict hostname and certificate validation; call the official endpoint; compute details from authoritative server data; bind merchant order ID in provider metadata; verify the returned account, amount and currency; and prohibit plaintext fallback.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-4-merchant-sends-order-information-inc-a-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-22",
+      "name": "Mitigate: Replayed create-payment requests could produce duplicates",
+      "status": "recommended",
+      "description": "Generate a stable idempotency key per merchant order and operation; persist request outcome; retry only safe errors with backoff; reject conflicting reuse; reconcile provider state; and alert on duplicates.",
+      "category": "detective",
+      "appliesTo": [
+        "flow-4-merchant-sends-order-information-inc-a-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-23",
+      "name": "Mitigate: Broken object authorization could expose or pay another customer order",
+      "status": "recommended",
+      "description": "Derive customer identity from the authenticated session; enforce ownership on every order and PaymentIntent operation; use opaque identifiers only as defense in depth; verify merchant account, amount and currency; and test cross-account access.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-merchant-web-server-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-24",
+      "name": "Mitigate: Merchant could fulfill based on untrusted client-visible status",
+      "status": "recommended",
+      "description": "Fulfill only after the server retrieves the expected PaymentIntent or validates a signed, replay-protected provider webhook; verify intent ID, terminal state, amount, currency, merchant account and order metadata; deduplicate events; and record the decision.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-merchant-web-server-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-25",
+      "name": "Mitigate: Merchant API credential could be exposed from application or build systems",
+      "status": "recommended",
+      "description": "Store provider secrets in a managed secret service; use restricted and rotated keys; separate test and production accounts; inject secrets only at runtime; redact logs and errors; scan repositories and artifacts; and alert on anomalous key use.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-merchant-web-server-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-26",
+      "name": "Mitigate: Payment actions and fulfillment decisions may not be auditable",
+      "status": "recommended",
+      "description": "Record authenticated customer, order, PaymentIntent, amount/currency, idempotency key, provider event ID, state transition, fulfillment decision, timestamp and correlation ID in access-controlled append-oriented logs; protect retention and synchronize time.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-merchant-web-server-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-27",
+      "name": "Mitigate: Automated intent creation could exhaust merchant or provider capacity",
+      "status": "recommended",
+      "description": "Apply per-account, IP and device rate limits and quotas; use idempotency and duplicate suppression; bound retries; set request and timeout limits; detect anomalous abandoned-intent volume; and use circuit breakers for provider degradation.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-merchant-web-server-3"
+      ]
+    },
+    {
+      "bom-ref": "control-control-28",
+      "name": "Mitigate: API authorization failure could cross merchant-account boundaries",
+      "status": "recommended",
+      "description": "Authenticate each request; scope credentials to account and operation; enforce object ownership and connected-account context; separate test and production; use least-privilege restricted keys; and add cross-account negative authorization tests and monitoring.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-stripe-api-service-4"
+      ]
+    },
+    {
+      "bom-ref": "control-control-29",
+      "name": "Mitigate: Automated card testing or payment abuse could consume processing capacity",
+      "status": "recommended",
+      "description": "Use layered velocity limits and fraud controls by account, card fingerprint, device and network; require 3-D Secure or SCA where appropriate; detect enumeration patterns; bound retries; protect shared capacity; and give merchants actionable but non-sensitive failure signals.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-stripe-payment-service-5"
+      ]
+    }
+  ],
+  "threats": {
+    "threats": [
+      {
+        "bom-ref": "threat-browser-side-script-compromise-could-ski-1",
+        "name": "Browser-side script compromise could skim card data",
+        "description": "The customer enters card details in the Customer Client, but the model does not establish that provider-hosted fields isolate raw card data from merchant-origin JavaScript. Injected, compromised, or third-party scripts and malicious extensions could capture payment credentials.",
+        "affectedAssets": [
+          "asset-customer-client-2"
+        ],
+        "mitigations": [
+          "control-control-1"
+        ]
+      },
+      {
+        "bom-ref": "threat-injected-client-code-could-alter-payment-2",
+        "name": "Injected client code could alter payment details or destination",
+        "description": "Cross-site scripting, compromised dependencies, malicious extensions, or a hostile service worker could modify the displayed amount, selected order, PaymentIntent reference, or confirmation call before the customer approves payment.",
+        "affectedAssets": [
+          "asset-customer-client-2"
+        ],
+        "mitigations": [
+          "control-control-2"
+        ]
+      },
+      {
+        "bom-ref": "threat-broken-object-authorization-could-expose-3",
+        "name": "Broken object authorization could expose or pay another customer order",
+        "description": "If the merchant trusts client-supplied customer, order, cart, or PaymentIntent identifiers without object-level checks, an authenticated attacker could read another customer payment state or attach payment to the wrong order.",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "mitigations": [
+          "control-control-23"
+        ]
+      },
+      {
+        "bom-ref": "threat-merchant-could-fulfill-based-on-untruste-4",
+        "name": "Merchant could fulfill based on untrusted client-visible status",
+        "description": "The model returns final PaymentIntent status to the Customer Client but shows no signed webhook or server-side verification flow back to the merchant. Trusting browser-reported success could enable unpaid fulfillment.",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "mitigations": [
+          "control-control-24"
+        ]
+      },
+      {
+        "bom-ref": "threat-merchant-api-credential-could-be-exposed-5",
+        "name": "Merchant API credential could be exposed from application or build systems",
+        "description": "The Merchant Web Server must authenticate to the Stripe API, but no credential store or lifecycle is modeled. Secrets may leak through source, environment dumps, logs, errors, backups, CI artifacts, or excessive runtime access.",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "mitigations": [
+          "control-control-25"
+        ]
+      },
+      {
+        "bom-ref": "threat-payment-actions-and-fulfillment-decision-6",
+        "name": "Payment actions and fulfillment decisions may not be auditable",
+        "description": "No order store, audit store, webhook receipt, or immutable payment-state history is modeled. The merchant may be unable to prove who initiated, confirmed, retried, cancelled, or fulfilled a transaction.",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "mitigations": [
+          "control-control-26"
+        ]
+      },
+      {
+        "bom-ref": "threat-automated-intent-creation-could-exhaust--7",
+        "name": "Automated intent creation could exhaust merchant or provider capacity",
+        "description": "Attackers can automate order setup, create many PaymentIntents, trigger provider API calls, or force expensive fraud checks and cleanup work.",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "mitigations": [
+          "control-control-27"
+        ]
+      },
+      {
+        "bom-ref": "threat-api-authorization-failure-could-cross-me-8",
+        "name": "API authorization failure could cross merchant-account boundaries",
+        "description": "If merchant credentials, connected-account context, or object ownership are not enforced for every operation, one merchant or compromised credential could read or modify another merchant's payment objects.",
+        "affectedAssets": [
+          "asset-stripe-api-service-4"
+        ],
+        "mitigations": [
+          "control-control-28"
+        ]
+      },
+      {
+        "bom-ref": "threat-automated-card-testing-or-payment-abuse--9",
+        "name": "Automated card testing or payment abuse could consume processing capacity",
+        "description": "Attackers can automate low-value or failed attempts to test stolen cards, trigger authentication challenges, create provider cost, or degrade legitimate payment processing.",
+        "affectedAssets": [
+          "asset-stripe-payment-service-5"
+        ],
+        "mitigations": [
+          "control-control-29"
+        ]
+      },
+      {
+        "bom-ref": "threat-oauth-login-or-session-could-be-bound-to-10",
+        "name": "OAuth login or session could be bound to the wrong user",
+        "description": "The only authentication description is OAuth, while the identity provider, callback, token exchange and server session are absent. Missing or incorrect state, nonce, PKCE, redirect validation, or session rotation could allow login CSRF, code interception, or session hijacking.",
+        "affectedAssets": [
+          "flow-1-customer-logs-into-the-merchant-site-1"
+        ],
+        "mitigations": [
+          "control-control-3"
+        ]
+      },
+      {
+        "bom-ref": "threat-oauth-tokens-or-session-identifiers-coul-11",
+        "name": "OAuth tokens or session identifiers could be exposed in transit",
+        "description": "The flow lists HTTPS but is marked isEncrypted=false. If transport protection or callback handling is incomplete, an on-path attacker could capture authorization codes, tokens, cookies, or credentials.",
+        "affectedAssets": [
+          "flow-1-customer-logs-into-the-merchant-site-1"
+        ],
+        "mitigations": [
+          "control-control-4"
+        ]
+      },
+      {
+        "bom-ref": "threat-card-details-could-be-disclosed-during-e-12",
+        "name": "Card details could be disclosed during entry or confirmation",
+        "description": "The customer-to-client card-entry flow has no protocol and is marked unencrypted. If the UI, device, embedded frame, or transport is not trustworthy, payment credentials could be captured or sent to an attacker-controlled endpoint.",
+        "affectedAssets": [
+          "flow-7-customer-provides-card-details-and-fin-3"
+        ],
+        "mitigations": [
+          "control-control-5"
+        ]
+      },
+      {
+        "bom-ref": "threat-client-controlled-amount-or-order-data-c-13",
+        "name": "Client-controlled amount or order data could reduce the payment",
+        "description": "The flow explicitly sends an order intent including amount from the untrusted Customer Client to the Merchant Web Server. An attacker could alter amount, currency, quantity, product, discount, customer, or merchant order identifier.",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8",
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "mitigations": [
+          "control-control-6"
+        ]
+      },
+      {
+        "bom-ref": "threat-paymentintent-or-client-secret-could-lea-14",
+        "name": "PaymentIntent or client secret could leak through the browser",
+        "description": "The Merchant returns a PaymentIntent to the client. Excess fields or a client secret could leak through URLs, referrers, logs, analytics, crash reports, browser storage, caches, or cross-origin scripts.",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8",
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "mitigations": [
+          "control-control-7"
+        ]
+      },
+      {
+        "bom-ref": "threat-order-or-paymentintent-messages-could-be-15",
+        "name": "Order or PaymentIntent messages could be intercepted or changed",
+        "description": "This cross-boundary bidirectional flow is marked unencrypted and has no protocol. An on-path attacker could observe order details, customer identifiers, PaymentIntent references, or client secrets.",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8",
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "mitigations": [
+          "control-control-8"
+        ]
+      },
+      {
+        "bom-ref": "threat-replayed-order-intent-requests-could-cre-16",
+        "name": "Replayed order-intent requests could create duplicate payment attempts",
+        "description": "A client or intermediary could retry the same order-intent request, creating many PaymentIntents, consuming provider and merchant resources, and confusing payment state.",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8",
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "mitigations": [
+          "control-control-9"
+        ]
+      },
+      {
+        "bom-ref": "threat-paymentintent-reference-or-client-secret-17",
+        "name": "PaymentIntent reference or client secret could be substituted or replayed",
+        "description": "The client directly calls confirmCardPayment. A stolen, replayed, or attacker-substituted intent reference could confirm the wrong transaction or cause repeated attempts if user, order and state binding is incomplete.",
+        "affectedAssets": [
+          "flow-8-customer-client-send-stripe-econfirmca-10"
+        ],
+        "mitigations": [
+          "control-control-16"
+        ]
+      },
+      {
+        "bom-ref": "threat-card-confirmation-data-could-be-exposed--18",
+        "name": "Card confirmation data could be exposed in transit",
+        "description": "The client-to-Stripe confirmation flow is marked unencrypted with no protocol. If that metadata is accurate, cardholder data, client secrets, authentication results, or transaction details could be observed.",
+        "affectedAssets": [
+          "flow-8-customer-client-send-stripe-econfirmca-10"
+        ],
+        "mitigations": [
+          "control-control-17"
+        ]
+      },
+      {
+        "bom-ref": "threat-stolen-merchant-api-credential-could-imp-19",
+        "name": "Stolen merchant API credential could impersonate the merchant",
+        "description": "This privileged cross-boundary flow has no protocol or authentication mechanism documented. A stolen API key or an unvalidated endpoint could allow an attacker to create, inspect, cancel, or modify payment objects as the merchant.",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "mitigations": [
+          "control-control-20"
+        ]
+      },
+      {
+        "bom-ref": "threat-amount-currency-or-order-metadata-could--20",
+        "name": "Amount, currency, or order metadata could be altered before Stripe",
+        "description": "The Merchant-to-Stripe flow is marked unencrypted and lacks integrity metadata. An on-path attacker or compromised intermediary could change transaction details or substitute a different Stripe account or intent.",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "mitigations": [
+          "control-control-21"
+        ]
+      },
+      {
+        "bom-ref": "threat-replayed-create-payment-requests-could-p-21",
+        "name": "Replayed create-payment requests could produce duplicates",
+        "description": "Network, application, or worker retries may repeat a privileged create-intent request. Without stable idempotency keys, duplicate PaymentIntents or charges and inconsistent order state may result.",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "mitigations": [
+          "control-control-22"
+        ]
+      },
+      {
+        "bom-ref": "threat-client-visible-payment-status-could-be-f-22",
+        "name": "Client-visible payment status could be forged or stale",
+        "description": "A malicious client or on-path attacker could alter, cache, replay, or substitute the returned PaymentIntent status. If the merchant relies on the browser to report success, goods or services could be delivered without authoritative payment.",
+        "affectedAssets": [
+          "flow-11-return-the-paymentintent-with-status-16"
+        ],
+        "mitigations": [
+          "control-control-14"
+        ]
+      },
+      {
+        "bom-ref": "threat-payment-status-response-could-leak-trans-23",
+        "name": "Payment status response could leak transaction information",
+        "description": "The flow is unencrypted and may expose PaymentIntent identifiers, status, amount, payment-method details, error codes, or client secrets to observers, logs, browser storage, or unrelated origins.",
+        "affectedAssets": [
+          "flow-11-return-the-paymentintent-with-status-16"
+        ],
+        "mitigations": [
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-returned-paymentintent-could-be-spoofed--24",
+        "name": "Returned PaymentIntent could be spoofed or substituted",
+        "description": "The Stripe-to-Merchant response flow is marked unencrypted and unauthenticated. A forged response could substitute an attacker-controlled intent, client secret, amount, currency, account, or status.",
+        "affectedAssets": [
+          "flow-5-return-paymentintent-to-the-merchant-18"
+        ],
+        "mitigations": [
+          "control-control-18"
+        ]
+      },
+      {
+        "bom-ref": "threat-paymentintent-response-could-disclose-se-25",
+        "name": "PaymentIntent response could disclose sensitive transaction data",
+        "description": "If transport or logging is unsafe, the response may expose client secrets, customer references, payment metadata, or transaction state.",
+        "affectedAssets": [
+          "flow-5-return-paymentintent-to-the-merchant-18"
+        ],
+        "mitigations": [
+          "control-control-19"
+        ]
+      },
+      {
+        "bom-ref": "threat-repeated-payment-attempts-could-create-d-26",
+        "name": "Repeated payment attempts could create duplicate charges",
+        "description": "Retries, replay, race conditions, or concurrent workers between the Stripe API and payment service could attempt the same payment more than once or advance an invalid transaction state.",
+        "affectedAssets": [
+          "flow-9-attempt-payment-19"
+        ],
+        "mitigations": [
+          "control-control-10"
+        ]
+      },
+      {
+        "bom-ref": "threat-internal-payment-request-details-could-b-27",
+        "name": "Internal payment request details could be altered",
+        "description": "The internal attempt-payment flow is marked unencrypted and lacks authenticated integrity. A compromised internal service or path could modify amount, currency, payment method, merchant account, or risk context.",
+        "affectedAssets": [
+          "flow-9-attempt-payment-19"
+        ],
+        "mitigations": [
+          "control-control-11"
+        ]
+      },
+      {
+        "bom-ref": "threat-forged-payment-response-could-mark-a-fai-28",
+        "name": "Forged payment response could mark a failed payment successful",
+        "description": "The internal Payment Response flow is unencrypted and has no represented workload authentication. A forged or replayed success response could cause an invalid transaction state or downstream fulfillment.",
+        "affectedAssets": [
+          "flow-10-payment-response-22"
+        ],
+        "mitigations": [
+          "control-control-12"
+        ]
+      },
+      {
+        "bom-ref": "threat-payment-response-data-could-be-disclosed-29",
+        "name": "Payment response data could be disclosed internally",
+        "description": "Unencrypted internal responses may expose authorization results, failure codes, payment identifiers, fraud signals, or customer metadata to other workloads or network observers.",
+        "affectedAssets": [
+          "flow-10-payment-response-22"
+        ],
+        "mitigations": [
+          "control-control-13"
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "bom-ref": "scenario-scenario-1",
+        "threat": "threat-browser-side-script-compromise-could-ski-1",
+        "affectedAssets": [
+          "asset-customer-client-2"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-2",
+        "threat": "threat-injected-client-code-could-alter-payment-2",
+        "affectedAssets": [
+          "asset-customer-client-2"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-3",
+        "threat": "threat-broken-object-authorization-could-expose-3",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-4",
+        "threat": "threat-merchant-could-fulfill-based-on-untruste-4",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-5",
+        "threat": "threat-merchant-api-credential-could-be-exposed-5",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-6",
+        "threat": "threat-payment-actions-and-fulfillment-decision-6",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-7",
+        "threat": "threat-automated-intent-creation-could-exhaust--7",
+        "affectedAssets": [
+          "asset-merchant-web-server-3"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-8",
+        "threat": "threat-api-authorization-failure-could-cross-me-8",
+        "affectedAssets": [
+          "asset-stripe-api-service-4"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-9",
+        "threat": "threat-automated-card-testing-or-payment-abuse--9",
+        "affectedAssets": [
+          "asset-stripe-payment-service-5"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-10",
+        "threat": "threat-oauth-login-or-session-could-be-bound-to-10",
+        "affectedAssets": [
+          "flow-1-customer-logs-into-the-merchant-site-1"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-11",
+        "threat": "threat-oauth-tokens-or-session-identifiers-coul-11",
+        "affectedAssets": [
+          "flow-1-customer-logs-into-the-merchant-site-1"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-12",
+        "threat": "threat-card-details-could-be-disclosed-during-e-12",
+        "affectedAssets": [
+          "flow-7-customer-provides-card-details-and-fin-3"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-13",
+        "threat": "threat-client-controlled-amount-or-order-data-c-13",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-14",
+        "threat": "threat-client-controlled-amount-or-order-data-c-13",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-15",
+        "threat": "threat-paymentintent-or-client-secret-could-lea-14",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-16",
+        "threat": "threat-paymentintent-or-client-secret-could-lea-14",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-17",
+        "threat": "threat-order-or-paymentintent-messages-could-be-15",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-18",
+        "threat": "threat-order-or-paymentintent-messages-could-be-15",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-19",
+        "threat": "threat-replayed-order-intent-requests-could-cre-16",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-8"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-20",
+        "threat": "threat-replayed-order-intent-requests-could-cre-16",
+        "affectedAssets": [
+          "flow-3-customer-client-sends-order-intent-inc-12"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-21",
+        "threat": "threat-paymentintent-reference-or-client-secret-17",
+        "affectedAssets": [
+          "flow-8-customer-client-send-stripe-econfirmca-10"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-22",
+        "threat": "threat-card-confirmation-data-could-be-exposed--18",
+        "affectedAssets": [
+          "flow-8-customer-client-send-stripe-econfirmca-10"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-23",
+        "threat": "threat-stolen-merchant-api-credential-could-imp-19",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-24",
+        "threat": "threat-amount-currency-or-order-metadata-could--20",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-25",
+        "threat": "threat-replayed-create-payment-requests-could-p-21",
+        "affectedAssets": [
+          "flow-4-merchant-sends-order-information-inc-a-13"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-26",
+        "threat": "threat-client-visible-payment-status-could-be-f-22",
+        "affectedAssets": [
+          "flow-11-return-the-paymentintent-with-status-16"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-27",
+        "threat": "threat-payment-status-response-could-leak-trans-23",
+        "affectedAssets": [
+          "flow-11-return-the-paymentintent-with-status-16"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-28",
+        "threat": "threat-returned-paymentintent-could-be-spoofed--24",
+        "affectedAssets": [
+          "flow-5-return-paymentintent-to-the-merchant-18"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-29",
+        "threat": "threat-paymentintent-response-could-disclose-se-25",
+        "affectedAssets": [
+          "flow-5-return-paymentintent-to-the-merchant-18"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-30",
+        "threat": "threat-repeated-payment-attempts-could-create-d-26",
+        "affectedAssets": [
+          "flow-9-attempt-payment-19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-31",
+        "threat": "threat-internal-payment-request-details-could-b-27",
+        "affectedAssets": [
+          "flow-9-attempt-payment-19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-32",
+        "threat": "threat-forged-payment-response-could-mark-a-fai-28",
+        "affectedAssets": [
+          "flow-10-payment-response-22"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-33",
+        "threat": "threat-payment-response-data-could-be-disclosed-29",
+        "affectedAssets": [
+          "flow-10-payment-response-22"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      }
+    ]
+  },
+  "risks": {
+    "risks": [
+      {
+        "bom-ref": "risk-amount-currency-or-order-metadata-could--1",
+        "name": "Amount, currency, or order metadata could be altered before Stripe",
+        "statement": "The Merchant-to-Stripe flow is marked unencrypted and lacks integrity metadata. An on-path attacker or compromised intermediary could change transaction details or substitute a different Stripe account or intent.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-amount-currency-or-order-metadata-could--20"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use HTTPS with strict hostname and certificate validation; call the official endpoint; compute details from authoritative server data; bind merchant order ID in provider metadata; verify the returned account, amount and currency; and prohibit plaintext fallback.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-injected-client-code-could-alter-payment-2",
+        "name": "Injected client code could alter payment details or destination",
+        "statement": "Cross-site scripting, compromised dependencies, malicious extensions, or a hostile service worker could modify the displayed amount, selected order, PaymentIntent reference, or confirmation call before the customer approves payment.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-injected-client-code-could-alter-payment-2"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Prevent XSS with output encoding and strict input handling; enforce CSP and Trusted Types; isolate provider payment UI; show authoritative amount, currency and merchant identity in the protected confirmation experience; and verify all transaction details server-side.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-broken-object-authorization-could-expose-3",
+        "name": "Broken object authorization could expose or pay another customer order",
+        "statement": "If the merchant trusts client-supplied customer, order, cart, or PaymentIntent identifiers without object-level checks, an authenticated attacker could read another customer payment state or attach payment to the wrong order.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-broken-object-authorization-could-expose-3"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Derive customer identity from the authenticated session; enforce ownership on every order and PaymentIntent operation; use opaque identifiers only as defense in depth; verify merchant account, amount and currency; and test cross-account access.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-merchant-could-fulfill-based-on-untruste-4",
+        "name": "Merchant could fulfill based on untrusted client-visible status",
+        "statement": "The model returns final PaymentIntent status to the Customer Client but shows no signed webhook or server-side verification flow back to the merchant. Trusting browser-reported success could enable unpaid fulfillment.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-merchant-could-fulfill-based-on-untruste-4"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Fulfill only after the server retrieves the expected PaymentIntent or validates a signed, replay-protected provider webhook; verify intent ID, terminal state, amount, currency, merchant account and order metadata; deduplicate events; and record the decision.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-merchant-api-credential-could-be-exposed-5",
+        "name": "Merchant API credential could be exposed from application or build systems",
+        "statement": "The Merchant Web Server must authenticate to the Stripe API, but no credential store or lifecycle is modeled. Secrets may leak through source, environment dumps, logs, errors, backups, CI artifacts, or excessive runtime access.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-merchant-api-credential-could-be-exposed-5"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Store provider secrets in a managed secret service; use restricted and rotated keys; separate test and production accounts; inject secrets only at runtime; redact logs and errors; scan repositories and artifacts; and alert on anomalous key use.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-order-or-paymentintent-messages-could-be-6",
+        "name": "Order or PaymentIntent messages could be intercepted or changed",
+        "statement": "This cross-boundary bidirectional flow is marked unencrypted and has no protocol. An on-path attacker could observe order details, customer identifiers, PaymentIntent references, or client secrets.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-order-or-paymentintent-messages-could-be-15"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Require HTTPS with HSTS, certificate and hostname validation, Secure cookies and no plaintext fallback; minimize the response; keep client secrets out of logs and URLs; and update the model metadata only after verification.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-oauth-login-or-session-could-be-bound-to-7",
+        "name": "OAuth login or session could be bound to the wrong user",
+        "statement": "The only authentication description is OAuth, while the identity provider, callback, token exchange and server session are absent. Missing or incorrect state, nonce, PKCE, redirect validation, or session rotation could allow login CSRF, code interception, or session hijacking.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-oauth-login-or-session-could-be-bound-to-10"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use Authorization Code with PKCE; exact redirect allowlists; state and nonce validation; one-time short-lived codes; server-side token signature, issuer, audience and expiry validation; Secure/HttpOnly/SameSite cookies; and session rotation after login.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-api-authorization-failure-could-cross-me-8",
+        "name": "API authorization failure could cross merchant-account boundaries",
+        "statement": "If merchant credentials, connected-account context, or object ownership are not enforced for every operation, one merchant or compromised credential could read or modify another merchant's payment objects.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-api-authorization-failure-could-cross-me-8"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Authenticate each request; scope credentials to account and operation; enforce object ownership and connected-account context; separate test and production; use least-privilege restricted keys; and add cross-account negative authorization tests and monitoring.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-browser-side-script-compromise-could-ski-9",
+        "name": "Browser-side script compromise could skim card data",
+        "statement": "The customer enters card details in the Customer Client, but the model does not establish that provider-hosted fields isolate raw card data from merchant-origin JavaScript. Injected, compromised, or third-party scripts and malicious extensions could capture payment credentials.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-browser-side-script-compromise-could-ski-1"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use provider-hosted payment Elements or iframes so raw PAN is not exposed to merchant code; enforce a strict Content Security Policy and Trusted Types; minimize and integrity-pin third-party scripts; monitor client-side changes; and avoid handling or logging raw card data.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-repeated-payment-attempts-could-create-d-10",
+        "name": "Repeated payment attempts could create duplicate charges",
+        "statement": "Retries, replay, race conditions, or concurrent workers between the Stripe API and payment service could attempt the same payment more than once or advance an invalid transaction state.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-repeated-payment-attempts-could-create-d-26"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use a provider-wide idempotency key and immutable intent identifier; enforce atomic state transitions; deduplicate at the payment-service boundary; make retries state-aware with backoff; and reconcile ambiguous outcomes before retrying.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-internal-payment-request-details-could-b-11",
+        "name": "Internal payment request details could be altered",
+        "statement": "The internal attempt-payment flow is marked unencrypted and lacks authenticated integrity. A compromised internal service or path could modify amount, currency, payment method, merchant account, or risk context.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-internal-payment-request-details-could-b-27"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use authenticated encrypted service-to-service transport and workload identity; authorize operations by service role; integrity-bind amount, currency, merchant and intent ID; reject unexpected state; restrict network access; and log the authenticated caller.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-forged-payment-response-could-mark-a-fai-12",
+        "name": "Forged payment response could mark a failed payment successful",
+        "statement": "The internal Payment Response flow is unencrypted and has no represented workload authentication. A forged or replayed success response could cause an invalid transaction state or downstream fulfillment.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-forged-payment-response-could-mark-a-fai-28"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use mutual workload authentication and encrypted transport; bind responses to the exact intent, attempt and request nonce; enforce one-way state transitions; deduplicate responses; treat ambiguous results as pending; and reconcile with the authoritative processor before fulfillment.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-oauth-tokens-or-session-identifiers-coul-13",
+        "name": "OAuth tokens or session identifiers could be exposed in transit",
+        "statement": "The flow lists HTTPS but is marked isEncrypted=false. If transport protection or callback handling is incomplete, an on-path attacker could capture authorization codes, tokens, cookies, or credentials.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-oauth-tokens-or-session-identifiers-coul-11"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Enforce modern HTTPS with HSTS, certificate and hostname validation, Secure cookies and no plaintext fallback; keep tokens out of URLs and referrers where possible; use short-lived one-time codes; and correct the diagram flag after verification.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-client-visible-payment-status-could-be-f-14",
+        "name": "Client-visible payment status could be forged or stale",
+        "statement": "A malicious client or on-path attacker could alter, cache, replay, or substitute the returned PaymentIntent status. If the merchant relies on the browser to report success, goods or services could be delivered without authoritative payment.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-client-visible-payment-status-could-be-f-22"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Treat the client response as display-only; have the merchant verify the expected intent server-side or through a signed, replay-protected webhook; validate amount, currency, merchant account, metadata and terminal state; and deduplicate events before fulfillment.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-card-details-could-be-disclosed-during-e-15",
+        "name": "Card details could be disclosed during entry or confirmation",
+        "statement": "The customer-to-client card-entry flow has no protocol and is marked unencrypted. If the UI, device, embedded frame, or transport is not trustworthy, payment credentials could be captured or sent to an attacker-controlled endpoint.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-card-details-could-be-disclosed-during-e-12"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use a genuine provider-hosted payment field over HTTPS; clearly bind the frame origin; prevent clickjacking; enforce CSP and Trusted Types; minimize merchant script access; never log card data; and provide customer-visible merchant and amount confirmation.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-paymentintent-reference-or-client-secret-16",
+        "name": "PaymentIntent reference or client secret could be substituted or replayed",
+        "statement": "The client directly calls confirmCardPayment. A stolen, replayed, or attacker-substituted intent reference could confirm the wrong transaction or cause repeated attempts if user, order and state binding is incomplete.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-paymentintent-reference-or-client-secret-17"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use narrowly scoped client secrets; bind the intent to the authenticated customer and merchant order; display authoritative merchant, amount and currency before confirmation; enforce valid one-way state transitions; use idempotency; and never treat client possession as proof of payment.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-card-confirmation-data-could-be-exposed--17",
+        "name": "Card confirmation data could be exposed in transit",
+        "statement": "The client-to-Stripe confirmation flow is marked unencrypted with no protocol. If that metadata is accurate, cardholder data, client secrets, authentication results, or transaction details could be observed.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-card-confirmation-data-could-be-exposed--18"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use the official provider SDK over certificate-validated HTTPS; enforce HSTS and secure browser context; never send card data to merchant endpoints; prevent plaintext fallback; minimize telemetry; and close or downgrade this threat only after transport controls are verified.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-returned-paymentintent-could-be-spoofed--18",
+        "name": "Returned PaymentIntent could be spoofed or substituted",
+        "statement": "The Stripe-to-Merchant response flow is marked unencrypted and unauthenticated. A forged response could substitute an attacker-controlled intent, client secret, amount, currency, account, or status.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-returned-paymentintent-could-be-spoofed--24"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use certificate-validated HTTPS; validate response schema and Stripe account; match the returned intent to the authenticated request and merchant order; verify amount, currency and metadata; avoid trusting network-only source identity; and log correlation IDs.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-client-controlled-amount-or-order-data-c-19",
+        "name": "Client-controlled amount or order data could reduce the payment",
+        "statement": "The flow explicitly sends an order intent including amount from the untrusted Customer Client to the Merchant Web Server. An attacker could alter amount, currency, quantity, product, discount, customer, or merchant order identifier.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-client-controlled-amount-or-order-data-c-13"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Derive price, tax, discount and currency server-side from authoritative catalog and order data; bind the PaymentIntent to authenticated customer and order IDs; validate inventory and allowed currency; and never trust client-calculated totals.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-stolen-merchant-api-credential-could-imp-20",
+        "name": "Stolen merchant API credential could impersonate the merchant",
+        "statement": "This privileged cross-boundary flow has no protocol or authentication mechanism documented. A stolen API key or an unvalidated endpoint could allow an attacker to create, inspect, cancel, or modify payment objects as the merchant.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-stolen-merchant-api-credential-could-imp-19"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 75,
+            "level": "high"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use certificate-validated TLS; keep restricted, rotated API keys in a secret manager; never expose server keys to the browser; separate environments and accounts; restrict egress where practical; and monitor key use by source, operation and volume.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-automated-card-testing-or-payment-abuse--21",
+        "name": "Automated card testing or payment abuse could consume processing capacity",
+        "statement": "Attackers can automate low-value or failed attempts to test stolen cards, trigger authentication challenges, create provider cost, or degrade legitimate payment processing.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-automated-card-testing-or-payment-abuse--9"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use layered velocity limits and fraud controls by account, card fingerprint, device and network; require 3-D Secure or SCA where appropriate; detect enumeration patterns; bound retries; protect shared capacity; and give merchants actionable but non-sensitive failure signals.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-paymentintent-or-client-secret-could-lea-22",
+        "name": "PaymentIntent or client secret could leak through the browser",
+        "statement": "The Merchant returns a PaymentIntent to the client. Excess fields or a client secret could leak through URLs, referrers, logs, analytics, crash reports, browser storage, caches, or cross-origin scripts.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-paymentintent-or-client-secret-could-lea-14"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Return only fields needed by the provider SDK; keep secrets out of URLs and persistent storage; redact logs and telemetry; set restrictive Referrer-Policy and cache controls; constrain CORS; and expire or cancel abandoned intents.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-replayed-order-intent-requests-could-cre-23",
+        "name": "Replayed order-intent requests could create duplicate payment attempts",
+        "statement": "A client or intermediary could retry the same order-intent request, creating many PaymentIntents, consuming provider and merchant resources, and confusing payment state.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-replayed-order-intent-requests-could-cre-16"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use authenticated order identifiers and provider idempotency keys; make create-intent operations idempotent; reject invalid state transitions; bound retries with backoff; rate-limit callers; and clean up abandoned intents.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-payment-response-data-could-be-disclosed-24",
+        "name": "Payment response data could be disclosed internally",
+        "statement": "Unencrypted internal responses may expose authorization results, failure codes, payment identifiers, fraud signals, or customer metadata to other workloads or network observers.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-payment-response-data-could-be-disclosed-29"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Encrypt service-to-service traffic; minimize response fields; use least-privilege workload identities and network policy; redact telemetry; restrict tracing access; and apply appropriate retention.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-payment-status-response-could-leak-trans-25",
+        "name": "Payment status response could leak transaction information",
+        "statement": "The flow is unencrypted and may expose PaymentIntent identifiers, status, amount, payment-method details, error codes, or client secrets to observers, logs, browser storage, or unrelated origins.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-payment-status-response-could-leak-trans-23"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use HTTPS and restrictive CORS; return only necessary fields; never include server secrets; keep client secrets out of URLs and persistent storage; redact logs; set no-store cache controls; and verify the requesting client is bound to the intent.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-paymentintent-response-could-disclose-se-26",
+        "name": "PaymentIntent response could disclose sensitive transaction data",
+        "statement": "If transport or logging is unsafe, the response may expose client secrets, customer references, payment metadata, or transaction state.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-paymentintent-response-could-disclose-se-25"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Use TLS; minimize requested and persisted fields; redact client secrets and identifiers from logs and traces; restrict debugging; protect caches; and apply least privilege to observability systems.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-replayed-create-payment-requests-could-p-27",
+        "name": "Replayed create-payment requests could produce duplicates",
+        "statement": "Network, application, or worker retries may repeat a privileged create-intent request. Without stable idempotency keys, duplicate PaymentIntents or charges and inconsistent order state may result.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-replayed-create-payment-requests-could-p-21"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Generate a stable idempotency key per merchant order and operation; persist request outcome; retry only safe errors with backoff; reject conflicting reuse; reconcile provider state; and alert on duplicates.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-payment-actions-and-fulfillment-decision-28",
+        "name": "Payment actions and fulfillment decisions may not be auditable",
+        "statement": "No order store, audit store, webhook receipt, or immutable payment-state history is modeled. The merchant may be unable to prove who initiated, confirmed, retried, cancelled, or fulfilled a transaction.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-payment-actions-and-fulfillment-decision-6"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Record authenticated customer, order, PaymentIntent, amount/currency, idempotency key, provider event ID, state transition, fulfillment decision, timestamp and correlation ID in access-controlled append-oriented logs; protect retention and synchronize time.",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "bom-ref": "risk-automated-intent-creation-could-exhaust--29",
+        "name": "Automated intent creation could exhaust merchant or provider capacity",
+        "statement": "Attackers can automate order setup, create many PaymentIntents, trigger provider API calls, or force expensive fraud checks and cleanup work.",
+        "domains": [
+          {
+            "type": "security"
+          }
+        ],
+        "relatedThreats": [
+          "threat-automated-intent-creation-could-exhaust--7"
+        ],
+        "inherentRisk": {
+          "riskScore": {
+            "score": 50,
+            "level": "medium"
+          }
+        },
+        "residualRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "targetRisk": {
+          "riskScore": {
+            "score": 45,
+            "level": "medium"
+          }
+        },
+        "responses": [
+          {
+            "strategy": "reduce",
+            "description": "Apply per-account, IP and device rate limits and quotas; use idempotency and duplicate suppression; bound retries; set request and timeout limits; detect anomalous abandoned-intent volume; and use circuit breakers for provider degradation.",
+            "status": "planned"
+          }
+        ]
+      }
+    ]
+  }
+}

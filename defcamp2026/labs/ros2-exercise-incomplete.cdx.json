@@ -1,0 +1,1043 @@
+{
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:e933a786-c875-4287-8619-211457ce32e6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-08-10T04:37:09.978Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Precogly Guest Editor",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "blueprints": [
+    {
+      "bom-ref": "blueprint-ros2-exercise-incomplete-1",
+      "name": "ros2-exercise-incomplete",
+      "modelTypes": [
+        "data-flow"
+      ],
+      "description": "Here we have a ROS2 system being evaluated. System scope is limited to only the components of the ROS2 system. We assume that updates and cloud-related invocations are delivered by third-party vendors.",
+      "zones": [
+        {
+          "bom-ref": "zone-trust-zone-1",
+          "name": "Trust Zone",
+          "type": "trust",
+          "trustLevel": 75
+        },
+        {
+          "bom-ref": "zone-trust-zone-2",
+          "name": "Trust Zone",
+          "type": "trust",
+          "trustLevel": 25
+        },
+        {
+          "bom-ref": "zone-trust-zone-3",
+          "name": "Trust Zone",
+          "type": "trust",
+          "trustLevel": 25
+        }
+      ],
+      "assets": [
+        {
+          "bom-ref": "asset-cloud-service-1",
+          "name": "Cloud Service",
+          "type": "component"
+        },
+        {
+          "bom-ref": "asset-cloud-storage-2",
+          "name": "Cloud Storage",
+          "type": "data-store"
+        },
+        {
+          "bom-ref": "asset-colocated-actor-3",
+          "name": "Colocated Actor",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-remote-actor-4",
+          "name": "Remote Actor",
+          "type": "actor"
+        },
+        {
+          "bom-ref": "asset-updates-from-my-lovely-ros2-vendor-5",
+          "name": "Updates from My Lovely ROS2 Vendor",
+          "type": "system"
+        },
+        {
+          "bom-ref": "asset-non-trusted-ros-node-6",
+          "name": "Non-Trusted ROS Node",
+          "type": "component",
+          "zone": "zone-trust-zone-3"
+        },
+        {
+          "bom-ref": "asset-non-trusted-ros-node-7",
+          "name": "Non-Trusted ROS Node",
+          "type": "component",
+          "zone": "zone-trust-zone-2"
+        },
+        {
+          "bom-ref": "asset-security-services-server-8",
+          "name": "Security Services Server",
+          "type": "component",
+          "zone": "zone-trust-zone-1"
+        },
+        {
+          "bom-ref": "asset-trusted-ros-node-9",
+          "name": "Trusted ROS Node",
+          "type": "component",
+          "zone": "zone-trust-zone-1"
+        },
+        {
+          "bom-ref": "asset-actuator-10",
+          "name": "Actuator",
+          "type": "component",
+          "zone": "zone-trust-zone-1"
+        },
+        {
+          "bom-ref": "asset-robot-logs-11",
+          "name": "Robot Logs",
+          "type": "data-store",
+          "zone": "zone-trust-zone-1"
+        }
+      ],
+      "flows": [
+        {
+          "bom-ref": "flow-send-command-to-actuator-1",
+          "source": "asset-non-trusted-ros-node-6",
+          "destination": "asset-actuator-10",
+          "type": "data",
+          "name": "Send Command to Actuator",
+          "protocols": [
+            "UDP"
+          ]
+        },
+        {
+          "bom-ref": "flow-communication-with-trusted-node-2",
+          "source": "asset-trusted-ros-node-9",
+          "destination": "asset-non-trusted-ros-node-6",
+          "type": "data",
+          "name": "Communication with Trusted Node",
+          "protocols": [
+            "UDP"
+          ]
+        },
+        {
+          "bom-ref": "flow-communication-with-trusted-node-3",
+          "source": "asset-security-services-server-8",
+          "destination": "asset-trusted-ros-node-9",
+          "type": "data",
+          "name": "Communication with Trusted Node",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        },
+        {
+          "bom-ref": "flow-communication-to-security-server-4",
+          "source": "asset-colocated-actor-3",
+          "destination": "asset-security-services-server-8",
+          "type": "data",
+          "name": "Communication to Security Server",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-emit-log-data-5",
+          "source": "asset-trusted-ros-node-9",
+          "destination": "asset-robot-logs-11",
+          "type": "data",
+          "name": "Emit Log Data",
+          "protocols": [
+            "MQTT"
+          ]
+        },
+        {
+          "bom-ref": "flow-communication-with-trusted-node-6",
+          "source": "asset-non-trusted-ros-node-7",
+          "destination": "asset-trusted-ros-node-9",
+          "type": "data",
+          "name": "Communication with Trusted Node",
+          "protocols": [
+            "UDP"
+          ]
+        },
+        {
+          "bom-ref": "flow-read-stored-log-data-7",
+          "source": "asset-robot-logs-11",
+          "destination": "asset-non-trusted-ros-node-6",
+          "type": "data",
+          "name": "Read Stored Log Data",
+          "protocols": [
+            "UDP"
+          ]
+        },
+        {
+          "bom-ref": "flow-emit-log-data-8",
+          "source": "asset-non-trusted-ros-node-7",
+          "destination": "asset-robot-logs-11",
+          "type": "data",
+          "name": "Emit Log Data",
+          "protocols": [
+            "MQTT"
+          ]
+        },
+        {
+          "bom-ref": "flow-send-data-to-cloud-9",
+          "source": "asset-non-trusted-ros-node-7",
+          "destination": "asset-cloud-storage-2",
+          "type": "data",
+          "name": "Send Data to Cloud"
+        },
+        {
+          "bom-ref": "flow-send-commands-10",
+          "source": "asset-remote-actor-4",
+          "destination": "asset-non-trusted-ros-node-6",
+          "type": "data",
+          "name": "Send Commands",
+          "protocols": [
+            "HTTPS"
+          ]
+        },
+        {
+          "bom-ref": "flow-invoke-service-11",
+          "source": "asset-non-trusted-ros-node-6",
+          "destination": "asset-cloud-service-1",
+          "type": "data",
+          "name": "Invoke Service",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true,
+          "authenticated": true
+        },
+        {
+          "bom-ref": "flow-return-service-12",
+          "source": "asset-cloud-service-1",
+          "destination": "asset-non-trusted-ros-node-6",
+          "type": "data",
+          "name": "Return Service",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        },
+        {
+          "bom-ref": "flow-read-logs-13",
+          "source": "asset-security-services-server-8",
+          "destination": "asset-robot-logs-11",
+          "type": "data",
+          "name": "Read Logs",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true,
+          "authenticated": true
+        },
+        {
+          "bom-ref": "flow-push-updates-trusted-version-14",
+          "source": "asset-updates-from-my-lovely-ros2-vendor-5",
+          "destination": "asset-trusted-ros-node-9",
+          "type": "data",
+          "name": "Push Updates (Trusted Version)",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        },
+        {
+          "bom-ref": "flow-push-updates-untrusted-version-15",
+          "source": "asset-updates-from-my-lovely-ros2-vendor-5",
+          "destination": "asset-non-trusted-ros-node-7",
+          "type": "data",
+          "name": "Push Updates (Untrusted Version)",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        },
+        {
+          "bom-ref": "flow-push-updates-untrusted-version-16",
+          "source": "asset-updates-from-my-lovely-ros2-vendor-5",
+          "destination": "asset-non-trusted-ros-node-6",
+          "type": "data",
+          "name": "Push Updates (Untrusted Version)",
+          "protocols": [
+            "HTTPS"
+          ],
+          "encrypted": true
+        }
+      ],
+      "visualizations": [
+        {
+          "type": "precogly-dfd",
+          "name": "ros2-exercise-incomplete",
+          "data": {
+            "nodes": [
+              {
+                "id": "trustZone-1786334319079",
+                "type": "trustZone",
+                "position": {
+                  "x": 30,
+                  "y": -75
+                },
+                "data": {
+                  "label": "Trust Zone",
+                  "trustLevel": 75,
+                  "zoneColor": "#22c55e",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786336124119.0447,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 720,
+                  "height": 860
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 720,
+                "height": 860,
+                "resizing": false
+              },
+              {
+                "id": "process-1786334328545-skhwf",
+                "type": "process",
+                "position": {
+                  "x": 1395,
+                  "y": 180
+                },
+                "data": {
+                  "label": "Cloud Service",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "datastore-1786334352841-yw90a",
+                "type": "datastore",
+                "position": {
+                  "x": 1395,
+                  "y": 60
+                },
+                "data": {
+                  "label": "Cloud Storage",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786334328068.033
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "trustZone-1786334369145",
+                "type": "trustZone",
+                "position": {
+                  "x": 825,
+                  "y": -75
+                },
+                "data": {
+                  "label": "Trust Zone",
+                  "trustLevel": 25,
+                  "zoneColor": "#ef4444",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786334372690.9531,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 435,
+                  "height": 350
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 435,
+                "height": 350,
+                "resizing": false
+              },
+              {
+                "id": "trustZone-1786334375132-plrci",
+                "type": "trustZone",
+                "position": {
+                  "x": 825,
+                  "y": 435
+                },
+                "data": {
+                  "label": "Trust Zone",
+                  "trustLevel": 25,
+                  "zoneColor": "#ef4444",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786334376326.536,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 435,
+                  "height": 350
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 435,
+                "height": 350,
+                "resizing": false
+              },
+              {
+                "id": "humanActor-1786334449234",
+                "type": "humanActor",
+                "position": {
+                  "x": -105,
+                  "y": -60
+                },
+                "data": {
+                  "label": "Colocated Actor",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "humanActor-1786334456739-d6nti",
+                "type": "humanActor",
+                "position": {
+                  "x": 1395,
+                  "y": 630
+                },
+                "data": {
+                  "label": "Remote Actor",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false
+                },
+                "style": {
+                  "width": 100,
+                  "height": 100
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 100
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "systemActor-1786335913491",
+                "type": "systemActor",
+                "position": {
+                  "x": -105,
+                  "y": 465
+                },
+                "data": {
+                  "label": "Updates from My Lovely ROS2 Vendor",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "systemType": "third_party",
+                  "vendor": "My Lovely ROS2 Vendor"
+                },
+                "style": {
+                  "width": 100,
+                  "height": 90
+                },
+                "measured": {
+                  "width": 100,
+                  "height": 90
+                },
+                "selected": false,
+                "dragging": false
+              },
+              {
+                "id": "systemScope-1786336068603",
+                "type": "systemScope",
+                "position": {
+                  "x": 285,
+                  "y": -30
+                },
+                "data": {
+                  "label": "System Scope",
+                  "isNewlyInserted": false,
+                  "receiveChildAnimationKey": 1786336085425.3567
+                },
+                "style": {
+                  "width": 300,
+                  "height": 200
+                },
+                "measured": {
+                  "width": 870,
+                  "height": 770
+                },
+                "selected": false,
+                "dragging": false,
+                "width": 870,
+                "height": 770,
+                "resizing": false
+              },
+              {
+                "id": "process-1786333437183-lwmww",
+                "type": "process",
+                "position": {
+                  "x": 120,
+                  "y": 105
+                },
+                "data": {
+                  "label": "Non-Trusted ROS Node",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786334376326.9937,
+                  "description": ""
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334375132-plrci",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786334326885-11mfn",
+                "type": "process",
+                "position": {
+                  "x": 150,
+                  "y": 225
+                },
+                "data": {
+                  "label": "Non-Trusted ROS Node",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786334372690.9473
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334369145",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786331050020",
+                "type": "process",
+                "position": {
+                  "x": 90,
+                  "y": 255
+                },
+                "data": {
+                  "label": "Security Services Server",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786334328068.7546,
+                  "dataSensitivity": "confidential",
+                  "receiveChildAnimationKey": 1786335656144.9053
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334319079",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786333420707-avcoo",
+                "type": "process",
+                "position": {
+                  "x": 315,
+                  "y": 360
+                },
+                "data": {
+                  "label": "Trusted ROS Node",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786336124119.7126,
+                  "dataSensitivity": "confidential"
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334319079",
+                "zIndex": 1
+              },
+              {
+                "id": "process-1786333429601-06jzo",
+                "type": "process",
+                "position": {
+                  "x": 315,
+                  "y": 705
+                },
+                "data": {
+                  "label": "Actuator",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786334328068.7915
+                },
+                "style": {
+                  "width": 150,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 150,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334319079",
+                "zIndex": 1
+              },
+              {
+                "id": "datastore-1786333446137",
+                "type": "datastore",
+                "position": {
+                  "x": 420,
+                  "y": 75
+                },
+                "data": {
+                  "label": "Robot Logs",
+                  "technology": "",
+                  "isNewlyInserted": false,
+                  "isInlineEditing": false,
+                  "lockAnimationKey": 1786336124119.7537,
+                  "dataStoreType": "time_series",
+                  "dataSensitivity": "confidential"
+                },
+                "style": {
+                  "width": 170,
+                  "height": 70
+                },
+                "measured": {
+                  "width": 170,
+                  "height": 70
+                },
+                "selected": false,
+                "dragging": false,
+                "parentId": "trustZone-1786334319079",
+                "zIndex": 1
+              }
+            ],
+            "edges": [
+              {
+                "id": "edge-1786334419237",
+                "source": "process-1786333437183-lwmww",
+                "target": "process-1786333429601-06jzo",
+                "sourceHandle": "left-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Send Command to Actuator",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "UDP"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334436553",
+                "source": "process-1786333420707-avcoo",
+                "target": "process-1786333437183-lwmww",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Communication with Trusted Node",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "UDP"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334537221",
+                "source": "process-1786331050020",
+                "target": "process-1786333420707-avcoo",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Communication with Trusted Node",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334548446",
+                "source": "humanActor-1786334449234",
+                "target": "process-1786331050020",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-source",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Communication to Security Server",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334564101",
+                "source": "process-1786333420707-avcoo",
+                "target": "datastore-1786333446137",
+                "sourceHandle": "top-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Emit Log Data",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "MQTT"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334641760",
+                "source": "process-1786334326885-11mfn",
+                "target": "process-1786333420707-avcoo",
+                "sourceHandle": "left-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Communication with Trusted Node",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "UDP"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334654878",
+                "source": "datastore-1786333446137",
+                "target": "process-1786333437183-lwmww",
+                "sourceHandle": "right-source",
+                "targetHandle": "top-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Read Stored Log Data",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "UDP"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334665616",
+                "source": "process-1786334326885-11mfn",
+                "target": "datastore-1786333446137",
+                "sourceHandle": "left-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Emit Log Data",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "MQTT"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786334694519",
+                "source": "process-1786334326885-11mfn",
+                "target": "datastore-1786334352841-yw90a",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Send Data to Cloud",
+                  "encrypted": false,
+                  "authenticated": false
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786335500286",
+                "source": "humanActor-1786334456739-d6nti",
+                "target": "process-1786333437183-lwmww",
+                "sourceHandle": "left-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Send Commands",
+                  "encrypted": false,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786335514095",
+                "source": "process-1786333437183-lwmww",
+                "target": "process-1786334328545-skhwf",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Invoke Service",
+                  "encrypted": true,
+                  "authenticated": true,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786335558580",
+                "source": "process-1786334328545-skhwf",
+                "target": "process-1786333437183-lwmww",
+                "sourceHandle": "bottom-source",
+                "targetHandle": "right-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Return Service",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786335792499",
+                "source": "process-1786331050020",
+                "target": "datastore-1786333446137",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Read Logs",
+                  "encrypted": true,
+                  "authenticated": true,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786335984183",
+                "source": "systemActor-1786335913491",
+                "target": "process-1786333420707-avcoo",
+                "sourceHandle": "right-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Push Updates (Trusted Version)",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786336007786",
+                "source": "systemActor-1786335913491",
+                "target": "process-1786334326885-11mfn",
+                "sourceHandle": "right-source",
+                "targetHandle": "bottom-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Push Updates (Untrusted Version)",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              },
+              {
+                "id": "edge-1786336039021",
+                "source": "systemActor-1786335913491",
+                "target": "process-1786333437183-lwmww",
+                "sourceHandle": "right-source",
+                "targetHandle": "left-target",
+                "type": "dataFlow",
+                "animated": true,
+                "data": {
+                  "label": "Push Updates (Untrusted Version)",
+                  "encrypted": true,
+                  "authenticated": false,
+                  "protocol": "HTTPS"
+                },
+                "selected": false
+              }
+            ],
+            "notationStyle": "dfd3",
+            "systemContext": {
+              "session": {
+                "facilitator": "Donavan Cheah",
+                "participants": [],
+                "meetingDate": ""
+              },
+              "systemInfo": {
+                "description": "Here we have a ROS2 system being evaluated. System scope is limited to only the components of the ROS2 system. We assume that updates and cloud-related invocations are delivered by third-party vendors.",
+                "criticality": "medium"
+              },
+              "dataAssets": [],
+              "assumptions": [],
+              "outOfScopeItems": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "threats": {
+    "threats": [
+      {
+        "bom-ref": "threat-robot-log-theft-1",
+        "name": "Robot Log Theft",
+        "description": "Robot logs could be stolen by an authenticated insider threat.",
+        "categories": [
+          {
+            "taxonomy": "stride",
+            "id": "information-disclosure",
+            "name": "Information Disclosure"
+          }
+        ],
+        "affectedAssets": [
+          "asset-robot-logs-11"
+        ]
+      },
+      {
+        "bom-ref": "threat-supply-chain-risk-2",
+        "name": "Supply Chain Risk",
+        "description": "Faulty firmware update from the cloud could compromise trusted ROS nnode.",
+        "categories": [
+          {
+            "taxonomy": "stride",
+            "id": "tampering",
+            "name": "Tampering"
+          }
+        ],
+        "affectedAssets": [
+          "asset-trusted-ros-node-9"
+        ]
+      },
+      {
+        "bom-ref": "threat-watering-hole-attack-3",
+        "name": "Watering Hole Attack",
+        "description": "Watering hole attack compromises ROS2 firmware download server, resulting in malicious downloads to ROS nodes.",
+        "categories": [
+          {
+            "taxonomy": "stride",
+            "id": "tampering",
+            "name": "Tampering"
+          }
+        ],
+        "affectedAssets": [
+          "asset-updates-from-my-lovely-ros2-vendor-5"
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "bom-ref": "scenario-robot-log-theft-1",
+        "threat": "threat-robot-log-theft-1",
+        "affectedAssets": [
+          "asset-robot-logs-11"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-supply-chain-risk-2",
+        "threat": "threat-supply-chain-risk-2",
+        "affectedAssets": [
+          "asset-trusted-ros-node-9"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-watering-hole-attack-3",
+        "threat": "threat-watering-hole-attack-3",
+        "affectedAssets": [
+          "asset-updates-from-my-lovely-ros2-vendor-5"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2882 @@
+{
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:e47e1cc1-3d34-4ebf-8dd4-de842c01c93a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T11:46:29.679446+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Precogly",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "email": "admin@precogly.dev"
+      }
+    ]
+  },
+  "blueprints": [
+    {
+      "bom-ref": "blueprint-aws-aiml-based-intelligent-email-respond-1",
+      "name": "AWS AI/ML Based Intelligent Email Responder",
+      "modelTypes": [
+        "data-flow"
+      ],
+      "description": "Threat model of the six-stage AWS AI/ML Based Intelligent Email Responder reference architecture. Source: https://docs.aws.amazon.com/reference-architecture-diagrams/latest/ai-ml-intelligent-email-responder/ai-ml-intelligent-email-responder.html. This is a design model, not a verified deployment inventory.",
+      "assets": [
+        {
+          "bom-ref": "asset-aws-lambda-email-trigger-1",
+          "name": "AWS Lambda Email Trigger",
+          "type": "component",
+          "description": "Consumes the SNS notification and starts the email responder workflow.",
+          "zone": "zone-workflow-and-agent-operations-6",
+          "classification": [
+            "message-id",
+            "object-location"
+          ]
+        },
+        {
+          "bom-ref": "asset-agent-work-queue-2",
+          "name": "Agent Work Queue",
+          "type": "component",
+          "description": "Holds messages requiring human review when confidence or completeness is insufficient.",
+          "zone": "zone-workflow-and-agent-operations-6",
+          "classification": [
+            "raw-email",
+            "draft-response",
+            "customer-record"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-athena-3",
+          "name": "Amazon Athena",
+          "type": "component",
+          "description": "Queries collected email and outcome data for analysis.",
+          "zone": "zone-campaigns-and-analytics-3",
+          "classification": [
+            "customer-record",
+            "email-analytics"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-comprehend-4",
+          "name": "Amazon Comprehend",
+          "type": "component",
+          "description": "Extracts language, sentiment, and keywords from email content.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "email-content",
+            "derived-sentiment"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-kinesis-data-firehose-5",
+          "name": "Amazon Kinesis Data Firehose",
+          "type": "component",
+          "description": "Receives workflow outcome events for delivery toward enterprise transactional data stores.",
+          "zone": "zone-enterprise-data-4",
+          "classification": [
+            "case-update",
+            "customer-identifier"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-pinpoint-6",
+          "name": "Amazon Pinpoint",
+          "type": "component",
+          "description": "Uses approved customer data for personalized email campaigns.",
+          "zone": "zone-campaigns-and-analytics-3",
+          "classification": [
+            "customer-segment",
+            "recipient-address"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-quicksight-7",
+          "name": "Amazon QuickSight",
+          "type": "component",
+          "description": "Displays email analytics and reports to authorized business users.",
+          "zone": "zone-campaigns-and-analytics-3",
+          "classification": [
+            "email-analytics",
+            "customer-record"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-ses-8",
+          "name": "Amazon SES",
+          "type": "component",
+          "description": "Receives inbound mail, writes raw mail to S3, emits the SNS notification, and sends outbound replies.",
+          "zone": "zone-aws-mail-ingress-2",
+          "classification": [
+            "raw-email",
+            "recipient-address"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-sns-notification-topic-9",
+          "name": "Amazon SNS Notification Topic",
+          "type": "component",
+          "description": "Notifies the Lambda trigger that a new email was received.",
+          "zone": "zone-aws-mail-ingress-2",
+          "classification": [
+            "message-id",
+            "object-location"
+          ]
+        },
+        {
+          "bom-ref": "asset-amazon-translate-10",
+          "name": "Amazon Translate",
+          "type": "component",
+          "description": "Translates email content when needed for downstream interpretation or response.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "email-content",
+            "translated-content"
+          ]
+        },
+        {
+          "bom-ref": "asset-corporate-email-exchange-11",
+          "name": "Corporate Email Exchange",
+          "type": "component",
+          "description": "Corporate mail exchange that receives the message before Amazon SES captures it; implementation and ownership are unspecified.",
+          "zone": "zone-external-mail-5",
+          "classification": [
+            "raw-email",
+            "mail-headers"
+          ]
+        },
+        {
+          "bom-ref": "asset-customer-mail-sender-recipient-12",
+          "name": "Customer Mail Sender / Recipient",
+          "type": "actor",
+          "description": "External customer sends a message and may receive an automated or agent-approved reply.",
+          "zone": "zone-external-mail-5",
+          "classification": [
+            "customer-email",
+            "personal-data"
+          ]
+        },
+        {
+          "bom-ref": "asset-customer-service-agent-13",
+          "name": "Customer Service Agent",
+          "type": "actor",
+          "description": "Reviews escalated messages and approves or edits a response.",
+          "zone": "zone-workflow-and-agent-operations-6",
+          "classification": [
+            "raw-email",
+            "customer-record"
+          ]
+        },
+        {
+          "bom-ref": "asset-email-responder-workflow-14",
+          "name": "Email Responder Workflow",
+          "type": "component",
+          "description": "Reads mail, calls language and model services, looks up enterprise data, decides whether to answer or route to a human, and records the outcome.",
+          "zone": "zone-workflow-and-agent-operations-6",
+          "classification": [
+            "raw-email",
+            "derived-intent",
+            "customer-record"
+          ]
+        },
+        {
+          "bom-ref": "asset-enterprise-data-lake-15",
+          "name": "Enterprise Data Lake",
+          "type": "data-store",
+          "description": "Provides customer and case context to the workflow and data for retraining and analytics.",
+          "zone": "zone-enterprise-data-4",
+          "classification": [
+            "customer-record",
+            "case-history",
+            "training-example"
+          ]
+        },
+        {
+          "bom-ref": "asset-raw-email-s3-bucket-16",
+          "name": "Raw Email S3 Bucket",
+          "type": "data-store",
+          "description": "Stores the raw inbound email payload and attachments for workflow retrieval.",
+          "zone": "zone-aws-mail-ingress-2",
+          "classification": [
+            "raw-email",
+            "attachments",
+            "personal-data"
+          ]
+        },
+        {
+          "bom-ref": "asset-sagemaker-ground-truth-17",
+          "name": "SageMaker Ground Truth",
+          "type": "component",
+          "description": "Collects reviewed labels from case outcomes for model improvement.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "training-example",
+            "human-label"
+          ]
+        },
+        {
+          "bom-ref": "asset-sagemaker-intent-endpoint-18",
+          "name": "SageMaker Intent Endpoint",
+          "type": "component",
+          "description": "Hosts the intent extraction model used for routing.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "email-content",
+            "derived-intent"
+          ]
+        },
+        {
+          "bom-ref": "asset-sagemaker-model-training-19",
+          "name": "SageMaker Model Training",
+          "type": "component",
+          "description": "Trains and promotes revised intent and next best action models.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "training-example",
+            "model-artifact"
+          ]
+        },
+        {
+          "bom-ref": "asset-sagemaker-next-best-action-endpoint-20",
+          "name": "SageMaker Next Best Action Endpoint",
+          "type": "component",
+          "description": "Hosts the next best action model used to guide a response or handoff.",
+          "zone": "zone-ai-and-model-lifecycle-1",
+          "classification": [
+            "derived-intent",
+            "customer-context",
+            "recommended-action"
+          ]
+        },
+        {
+          "bom-ref": "asset-transactional-data-store-21",
+          "name": "Transactional Data Store",
+          "type": "data-store",
+          "description": "Stores customer case and response updates; the precise Firehose destination/integration must be validated.",
+          "zone": "zone-enterprise-data-4",
+          "classification": [
+            "customer-record",
+            "case-update"
+          ]
+        }
+      ],
+      "dataStores": [
+        {
+          "bom-ref": "datastore-enterprise-data-lake-1",
+          "name": "Enterprise Data Lake",
+          "zone": "zone-enterprise-data-4"
+        },
+        {
+          "bom-ref": "datastore-raw-email-s3-bucket-2",
+          "name": "Raw Email S3 Bucket",
+          "zone": "zone-aws-mail-ingress-2"
+        },
+        {
+          "bom-ref": "datastore-transactional-data-store-3",
+          "name": "Transactional Data Store",
+          "zone": "zone-enterprise-data-4"
+        }
+      ],
+      "zones": [
+        {
+          "bom-ref": "zone-ai-and-model-lifecycle-1",
+          "name": "AI and Model Lifecycle",
+          "type": "trust",
+          "trustLevel": 65
+        },
+        {
+          "bom-ref": "zone-aws-mail-ingress-2",
+          "name": "AWS Mail Ingress",
+          "type": "trust",
+          "trustLevel": 45
+        },
+        {
+          "bom-ref": "zone-campaigns-and-analytics-3",
+          "name": "Campaigns and Analytics",
+          "type": "trust",
+          "trustLevel": 55
+        },
+        {
+          "bom-ref": "zone-enterprise-data-4",
+          "name": "Enterprise Data",
+          "type": "trust",
+          "trustLevel": 75
+        },
+        {
+          "bom-ref": "zone-external-mail-5",
+          "name": "External Mail",
+          "type": "trust",
+          "trustLevel": 20
+        },
+        {
+          "bom-ref": "zone-workflow-and-agent-operations-6",
+          "name": "Workflow and Agent Operations",
+          "type": "trust",
+          "trustLevel": 60
+        }
+      ],
+      "flows": [
+        {
+          "bom-ref": "flow-lambda-starts-responder-workflow-1",
+          "source": "asset-aws-lambda-email-trigger-1",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Lambda starts responder workflow",
+          "description": "Lambda starts processing for the new message.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-agent-opens-escalated-email-case-2",
+          "source": "asset-agent-work-queue-2",
+          "destination": "asset-customer-service-agent-13",
+          "type": "data",
+          "name": "Agent opens escalated email case",
+          "description": "An assigned agent reviews the case and suggested action.",
+          "protocols": [
+            "Agent UI unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-athena-supplies-reporting-results-3",
+          "source": "asset-amazon-athena-3",
+          "destination": "asset-amazon-quicksight-7",
+          "type": "data",
+          "name": "Athena supplies reporting results",
+          "description": "Aggregated analysis is made available to QuickSight dashboards.",
+          "protocols": [
+            "AWS service integration"
+          ]
+        },
+        {
+          "bom-ref": "flow-comprehend-returns-extracted-features-4",
+          "source": "asset-amazon-comprehend-4",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Comprehend returns extracted features",
+          "description": "The workflow receives extracted language, sentiment, and keywords.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-firehose-delivers-case-update-to-transac-5",
+          "source": "asset-amazon-kinesis-data-firehose-5",
+          "destination": "asset-transactional-data-store-21",
+          "type": "data",
+          "name": "Firehose delivers case update to transactional store",
+          "description": "Reference architecture says Firehose updates transactional stores; the delivery mechanism needs design confirmation.",
+          "protocols": [
+            "Destination integration unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-pinpoint-delivers-personalized-email-cam-6",
+          "source": "asset-amazon-pinpoint-6",
+          "destination": "asset-customer-mail-sender-recipient-12",
+          "type": "data",
+          "name": "Pinpoint delivers personalized email campaign",
+          "description": "Pinpoint delivers approved campaign messages to customers; the delivery configuration is unspecified.",
+          "protocols": [
+            "Email channel"
+          ]
+        },
+        {
+          "bom-ref": "flow-ses-publishes-receipt-notification-7",
+          "source": "asset-amazon-ses-8",
+          "destination": "asset-amazon-sns-notification-topic-9",
+          "type": "data",
+          "name": "SES publishes receipt notification",
+          "description": "SES emits a notification with the message and object location.",
+          "protocols": [
+            "AWS service event"
+          ]
+        },
+        {
+          "bom-ref": "flow-ses-delivers-response-to-customer-8",
+          "source": "asset-amazon-ses-8",
+          "destination": "asset-customer-mail-sender-recipient-12",
+          "type": "data",
+          "name": "SES delivers response to customer",
+          "description": "SES sends an automated or agent-approved response to the customer.",
+          "protocols": [
+            "SMTP"
+          ]
+        },
+        {
+          "bom-ref": "flow-ses-stores-raw-email-in-s3-9",
+          "source": "asset-amazon-ses-8",
+          "destination": "asset-raw-email-s3-bucket-16",
+          "type": "data",
+          "name": "SES stores raw email in S3",
+          "description": "SES stores the full inbound payload for the responder.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-sns-invokes-lambda-trigger-10",
+          "source": "asset-amazon-sns-notification-topic-9",
+          "destination": "asset-aws-lambda-email-trigger-1",
+          "type": "data",
+          "name": "SNS invokes Lambda trigger",
+          "description": "SNS delivers the receipt notification to the Lambda trigger.",
+          "protocols": [
+            "AWS service event"
+          ]
+        },
+        {
+          "bom-ref": "flow-translate-returns-translated-content-11",
+          "source": "asset-amazon-translate-10",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Translate returns translated content",
+          "description": "The workflow receives the translated text.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-corporate-exchange-delivers-email-to-ses-12",
+          "source": "asset-corporate-email-exchange-11",
+          "destination": "asset-amazon-ses-8",
+          "type": "data",
+          "name": "Corporate exchange delivers email to SES",
+          "description": "The corporate exchange hands the received message to Amazon SES.",
+          "protocols": [
+            "SMTP"
+          ]
+        },
+        {
+          "bom-ref": "flow-customer-submits-email-to-corporate-exch-13",
+          "source": "asset-customer-mail-sender-recipient-12",
+          "destination": "asset-corporate-email-exchange-11",
+          "type": "data",
+          "name": "Customer submits email to corporate exchange",
+          "description": "A customer sends a potentially untrusted email through the corporate mail path.",
+          "protocols": [
+            "SMTP"
+          ]
+        },
+        {
+          "bom-ref": "flow-agent-submits-approved-reply-through-ses-14",
+          "source": "asset-customer-service-agent-13",
+          "destination": "asset-amazon-ses-8",
+          "type": "data",
+          "name": "Agent submits approved reply through SES",
+          "description": "An authorized agent approves or edits the reply before it is sent through SES.",
+          "protocols": [
+            "Agent workflow unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-agent-provides-reviewed-labels-15",
+          "source": "asset-customer-service-agent-13",
+          "destination": "asset-sagemaker-ground-truth-17",
+          "type": "data",
+          "name": "Agent provides reviewed labels",
+          "description": "Authorized reviewers validate or correct intent and next best action labels.",
+          "protocols": [
+            "Ground Truth UI"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-routes-uncertain-case-to-agent--16",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-agent-work-queue-2",
+          "type": "data",
+          "name": "Workflow routes uncertain case to agent queue",
+          "description": "The workflow sends low-confidence or incomplete cases to the human queue.",
+          "protocols": [
+            "Queue API unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-requests-language-sentiment-and-17",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-amazon-comprehend-4",
+          "type": "data",
+          "name": "Workflow requests language sentiment and keywords",
+          "description": "Email text is submitted for language, sentiment, and keyword extraction.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-writes-response-outcome-event-18",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-amazon-kinesis-data-firehose-5",
+          "type": "data",
+          "name": "Workflow writes response outcome event",
+          "description": "The workflow submits case updates and outcomes to Firehose.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-sends-approved-automatic-reply--19",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-amazon-ses-8",
+          "type": "data",
+          "name": "Workflow sends approved automatic reply through SES",
+          "description": "Only a response passing policy, confidence, and completeness gates reaches SES.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-requests-translation-20",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-amazon-translate-10",
+          "type": "data",
+          "name": "Workflow requests translation",
+          "description": "Email text requiring translation is sent to Amazon Translate.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-looks-up-enterprise-context-21",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-enterprise-data-lake-15",
+          "type": "data",
+          "name": "Workflow looks up enterprise context",
+          "description": "The workflow requests case or customer information from the enterprise data lake.",
+          "protocols": [
+            "Enterprise data API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-supplies-candidate-training-exa-22",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-sagemaker-ground-truth-17",
+          "type": "data",
+          "name": "Workflow supplies candidate training examples",
+          "description": "Selected case outcomes become candidate labeled examples after data minimization.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-invokes-intent-endpoint-23",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-sagemaker-intent-endpoint-18",
+          "type": "data",
+          "name": "Workflow invokes intent endpoint",
+          "description": "The email and extracted features are sent to the intent model.",
+          "protocols": [
+            "SageMaker HTTPS API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-invokes-next-best-action-endpoi-24",
+          "source": "asset-email-responder-workflow-14",
+          "destination": "asset-sagemaker-next-best-action-endpoint-20",
+          "type": "data",
+          "name": "Workflow invokes next best action endpoint",
+          "description": "The workflow sends interpreted email and approved customer context for an action recommendation.",
+          "protocols": [
+            "SageMaker HTTPS API"
+          ]
+        },
+        {
+          "bom-ref": "flow-athena-queries-email-and-outcome-data-25",
+          "source": "asset-enterprise-data-lake-15",
+          "destination": "asset-amazon-athena-3",
+          "type": "data",
+          "name": "Athena queries email and outcome data",
+          "description": "Athena analyzes governed data in the enterprise lake.",
+          "protocols": [
+            "Query API"
+          ]
+        },
+        {
+          "bom-ref": "flow-data-lake-provides-approved-campaign-aud-26",
+          "source": "asset-enterprise-data-lake-15",
+          "destination": "asset-amazon-pinpoint-6",
+          "type": "data",
+          "name": "Data lake provides approved campaign audience",
+          "description": "Consent-filtered customer segments are made available to Pinpoint.",
+          "protocols": [
+            "Data integration unspecified"
+          ]
+        },
+        {
+          "bom-ref": "flow-data-lake-returns-customer-and-case-cont-27",
+          "source": "asset-enterprise-data-lake-15",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Data lake returns customer and case context",
+          "description": "The data lake returns only context authorized for this message and customer.",
+          "protocols": [
+            "Enterprise data API"
+          ]
+        },
+        {
+          "bom-ref": "flow-data-lake-supplies-historical-training-d-28",
+          "source": "asset-enterprise-data-lake-15",
+          "destination": "asset-sagemaker-model-training-19",
+          "type": "data",
+          "name": "Data lake supplies historical training data",
+          "description": "Approved historical outcomes and features are read for retraining.",
+          "protocols": [
+            "Enterprise data API"
+          ]
+        },
+        {
+          "bom-ref": "flow-workflow-reads-raw-email-29",
+          "source": "asset-raw-email-s3-bucket-16",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Workflow reads raw email",
+          "description": "The workflow retrieves the original message and attachments from S3.",
+          "protocols": [
+            "Amazon S3 API"
+          ]
+        },
+        {
+          "bom-ref": "flow-ground-truth-supplies-approved-labels-30",
+          "source": "asset-sagemaker-ground-truth-17",
+          "destination": "asset-sagemaker-model-training-19",
+          "type": "data",
+          "name": "Ground Truth supplies approved labels",
+          "description": "Approved labeled examples are supplied for model retraining.",
+          "protocols": [
+            "AWS service API"
+          ]
+        },
+        {
+          "bom-ref": "flow-intent-endpoint-returns-classification-31",
+          "source": "asset-sagemaker-intent-endpoint-18",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Intent endpoint returns classification",
+          "description": "The model returns intent and confidence for routing.",
+          "protocols": [
+            "SageMaker HTTPS API"
+          ]
+        },
+        {
+          "bom-ref": "flow-training-promotes-validated-intent-model-32",
+          "source": "asset-sagemaker-model-training-19",
+          "destination": "asset-sagemaker-intent-endpoint-18",
+          "type": "data",
+          "name": "Training promotes validated intent model",
+          "description": "A validated intent model version replaces or updates the serving endpoint.",
+          "protocols": [
+            "SageMaker deployment API"
+          ]
+        },
+        {
+          "bom-ref": "flow-training-promotes-validated-action-model-33",
+          "source": "asset-sagemaker-model-training-19",
+          "destination": "asset-sagemaker-next-best-action-endpoint-20",
+          "type": "data",
+          "name": "Training promotes validated action model",
+          "description": "A validated next best action model version replaces or updates the serving endpoint.",
+          "protocols": [
+            "SageMaker deployment API"
+          ]
+        },
+        {
+          "bom-ref": "flow-next-best-action-endpoint-returns-recomm-34",
+          "source": "asset-sagemaker-next-best-action-endpoint-20",
+          "destination": "asset-email-responder-workflow-14",
+          "type": "data",
+          "name": "Next best action endpoint returns recommendation",
+          "description": "The model returns a proposed next action and confidence.",
+          "protocols": [
+            "SageMaker HTTPS API"
+          ]
+        }
+      ],
+      "visualizations": [
+        {
+          "type": "precogly-dfd",
+          "name": "Intelligent Email Responder DFD",
+          "diagramType": "level1",
+          "data": {
+            "edges": [
+              {
+                "id": "edge-mail_to_exchange",
+                "data": {
+                  "label": "Customer submits email to corporate exchange",
+                  "protocol": "SMTP",
+                  "dataflow_id": -1,
+                  "description": "A customer sends a potentially untrusted email through the corporate mail path.",
+                  "dataClassification": [
+                    "raw-email",
+                    "attachments"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "humanActor-customer",
+                "target": "systemActor-exchange"
+              },
+              {
+                "id": "edge-exchange_to_ses",
+                "data": {
+                  "label": "Corporate exchange delivers email to SES",
+                  "protocol": "SMTP",
+                  "dataflow_id": -2,
+                  "description": "The corporate exchange hands the received message to Amazon SES.",
+                  "dataClassification": [
+                    "raw-email",
+                    "mail-headers"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "systemActor-exchange",
+                "target": "process-ses"
+              },
+              {
+                "id": "edge-ses_to_s3",
+                "data": {
+                  "label": "SES stores raw email in S3",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -3,
+                  "description": "SES stores the full inbound payload for the responder.",
+                  "dataClassification": [
+                    "raw-email",
+                    "attachments"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-ses",
+                "target": "datastore-raw_s3"
+              },
+              {
+                "id": "edge-ses_to_sns",
+                "data": {
+                  "label": "SES publishes receipt notification",
+                  "protocol": "AWS service event",
+                  "dataflow_id": -4,
+                  "description": "SES emits a notification with the message and object location.",
+                  "dataClassification": [
+                    "message-id",
+                    "object-location"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-ses",
+                "target": "process-sns"
+              },
+              {
+                "id": "edge-sns_to_lambda",
+                "data": {
+                  "label": "SNS invokes Lambda trigger",
+                  "protocol": "AWS service event",
+                  "dataflow_id": -5,
+                  "description": "SNS delivers the receipt notification to the Lambda trigger.",
+                  "dataClassification": [
+                    "message-id",
+                    "object-location"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-sns",
+                "target": "process-lambda"
+              },
+              {
+                "id": "edge-lambda_to_workflow",
+                "data": {
+                  "label": "Lambda starts responder workflow",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -6,
+                  "description": "Lambda starts processing for the new message.",
+                  "dataClassification": [
+                    "message-id",
+                    "object-location"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-lambda",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-s3_to_workflow",
+                "data": {
+                  "label": "Workflow reads raw email",
+                  "protocol": "Amazon S3 API",
+                  "dataflow_id": -7,
+                  "description": "The workflow retrieves the original message and attachments from S3.",
+                  "dataClassification": [
+                    "raw-email",
+                    "attachments"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "datastore-raw_s3",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_comprehend",
+                "data": {
+                  "label": "Workflow requests language sentiment and keywords",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -8,
+                  "description": "Email text is submitted for language, sentiment, and keyword extraction.",
+                  "dataClassification": [
+                    "email-content"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-comprehend"
+              },
+              {
+                "id": "edge-comprehend_to_workflow",
+                "data": {
+                  "label": "Comprehend returns extracted features",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -9,
+                  "description": "The workflow receives extracted language, sentiment, and keywords.",
+                  "dataClassification": [
+                    "derived-sentiment",
+                    "derived-keywords"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-comprehend",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_translate",
+                "data": {
+                  "label": "Workflow requests translation",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -10,
+                  "description": "Email text requiring translation is sent to Amazon Translate.",
+                  "dataClassification": [
+                    "email-content"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-translate"
+              },
+              {
+                "id": "edge-translate_to_workflow",
+                "data": {
+                  "label": "Translate returns translated content",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -11,
+                  "description": "The workflow receives the translated text.",
+                  "dataClassification": [
+                    "translated-content"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-translate",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_intent",
+                "data": {
+                  "label": "Workflow invokes intent endpoint",
+                  "protocol": "SageMaker HTTPS API",
+                  "dataflow_id": -12,
+                  "description": "The email and extracted features are sent to the intent model.",
+                  "dataClassification": [
+                    "email-content",
+                    "derived-keywords"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-intent"
+              },
+              {
+                "id": "edge-intent_to_workflow",
+                "data": {
+                  "label": "Intent endpoint returns classification",
+                  "protocol": "SageMaker HTTPS API",
+                  "dataflow_id": -13,
+                  "description": "The model returns intent and confidence for routing.",
+                  "dataClassification": [
+                    "derived-intent",
+                    "confidence"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-intent",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_nba",
+                "data": {
+                  "label": "Workflow invokes next best action endpoint",
+                  "protocol": "SageMaker HTTPS API",
+                  "dataflow_id": -14,
+                  "description": "The workflow sends interpreted email and approved customer context for an action recommendation.",
+                  "dataClassification": [
+                    "derived-intent",
+                    "customer-context"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-nba"
+              },
+              {
+                "id": "edge-nba_to_workflow",
+                "data": {
+                  "label": "Next best action endpoint returns recommendation",
+                  "protocol": "SageMaker HTTPS API",
+                  "dataflow_id": -15,
+                  "description": "The model returns a proposed next action and confidence.",
+                  "dataClassification": [
+                    "recommended-action",
+                    "confidence"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-nba",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_lake",
+                "data": {
+                  "label": "Workflow looks up enterprise context",
+                  "protocol": "Enterprise data API",
+                  "dataflow_id": -16,
+                  "description": "The workflow requests case or customer information from the enterprise data lake.",
+                  "dataClassification": [
+                    "customer-identifier",
+                    "case-id"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "datastore-lake"
+              },
+              {
+                "id": "edge-lake_to_workflow",
+                "data": {
+                  "label": "Data lake returns customer and case context",
+                  "protocol": "Enterprise data API",
+                  "dataflow_id": -17,
+                  "description": "The data lake returns only context authorized for this message and customer.",
+                  "dataClassification": [
+                    "customer-record",
+                    "case-history"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "datastore-lake",
+                "target": "process-workflow"
+              },
+              {
+                "id": "edge-workflow_to_firehose",
+                "data": {
+                  "label": "Workflow writes response outcome event",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -18,
+                  "description": "The workflow submits case updates and outcomes to Firehose.",
+                  "dataClassification": [
+                    "case-update",
+                    "customer-identifier"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-firehose"
+              },
+              {
+                "id": "edge-firehose_to_transactional",
+                "data": {
+                  "label": "Firehose delivers case update to transactional store",
+                  "protocol": "Destination integration unspecified",
+                  "dataflow_id": -19,
+                  "description": "Reference architecture says Firehose updates transactional stores; the delivery mechanism needs design confirmation.",
+                  "dataClassification": [
+                    "case-update"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-firehose",
+                "target": "datastore-transactional"
+              },
+              {
+                "id": "edge-workflow_to_ses",
+                "data": {
+                  "label": "Workflow sends approved automatic reply through SES",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -20,
+                  "description": "Only a response passing policy, confidence, and completeness gates reaches SES.",
+                  "dataClassification": [
+                    "approved-response",
+                    "recipient-address"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-ses"
+              },
+              {
+                "id": "edge-ses_to_customer",
+                "data": {
+                  "label": "SES delivers response to customer",
+                  "protocol": "SMTP",
+                  "dataflow_id": -21,
+                  "description": "SES sends an automated or agent-approved response to the customer.",
+                  "dataClassification": [
+                    "approved-response",
+                    "recipient-address"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-ses",
+                "target": "humanActor-customer"
+              },
+              {
+                "id": "edge-workflow_to_queue",
+                "data": {
+                  "label": "Workflow routes uncertain case to agent queue",
+                  "protocol": "Queue API unspecified",
+                  "dataflow_id": -22,
+                  "description": "The workflow sends low-confidence or incomplete cases to the human queue.",
+                  "dataClassification": [
+                    "raw-email",
+                    "draft-response",
+                    "customer-record"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-queue"
+              },
+              {
+                "id": "edge-queue_to_agent",
+                "data": {
+                  "label": "Agent opens escalated email case",
+                  "protocol": "Agent UI unspecified",
+                  "dataflow_id": -23,
+                  "description": "An assigned agent reviews the case and suggested action.",
+                  "dataClassification": [
+                    "raw-email",
+                    "customer-record",
+                    "draft-response"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-queue",
+                "target": "humanActor-agent"
+              },
+              {
+                "id": "edge-agent_to_ses",
+                "data": {
+                  "label": "Agent submits approved reply through SES",
+                  "protocol": "Agent workflow unspecified",
+                  "dataflow_id": -24,
+                  "description": "An authorized agent approves or edits the reply before it is sent through SES.",
+                  "dataClassification": [
+                    "approved-response",
+                    "recipient-address"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "humanActor-agent",
+                "target": "process-ses"
+              },
+              {
+                "id": "edge-workflow_to_ground_truth",
+                "data": {
+                  "label": "Workflow supplies candidate training examples",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -25,
+                  "description": "Selected case outcomes become candidate labeled examples after data minimization.",
+                  "dataClassification": [
+                    "training-example"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-workflow",
+                "target": "process-ground_truth"
+              },
+              {
+                "id": "edge-agent_to_ground_truth",
+                "data": {
+                  "label": "Agent provides reviewed labels",
+                  "protocol": "Ground Truth UI",
+                  "dataflow_id": -26,
+                  "description": "Authorized reviewers validate or correct intent and next best action labels.",
+                  "dataClassification": [
+                    "human-label"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "humanActor-agent",
+                "target": "process-ground_truth"
+              },
+              {
+                "id": "edge-ground_truth_to_training",
+                "data": {
+                  "label": "Ground Truth supplies approved labels",
+                  "protocol": "AWS service API",
+                  "dataflow_id": -27,
+                  "description": "Approved labeled examples are supplied for model retraining.",
+                  "dataClassification": [
+                    "training-example",
+                    "human-label"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-ground_truth",
+                "target": "process-training"
+              },
+              {
+                "id": "edge-lake_to_training",
+                "data": {
+                  "label": "Data lake supplies historical training data",
+                  "protocol": "Enterprise data API",
+                  "dataflow_id": -28,
+                  "description": "Approved historical outcomes and features are read for retraining.",
+                  "dataClassification": [
+                    "training-example",
+                    "case-history"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "datastore-lake",
+                "target": "process-training"
+              },
+              {
+                "id": "edge-training_to_intent",
+                "data": {
+                  "label": "Training promotes validated intent model",
+                  "protocol": "SageMaker deployment API",
+                  "dataflow_id": -29,
+                  "description": "A validated intent model version replaces or updates the serving endpoint.",
+                  "dataClassification": [
+                    "model-artifact"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-training",
+                "target": "process-intent"
+              },
+              {
+                "id": "edge-training_to_nba",
+                "data": {
+                  "label": "Training promotes validated action model",
+                  "protocol": "SageMaker deployment API",
+                  "dataflow_id": -30,
+                  "description": "A validated next best action model version replaces or updates the serving endpoint.",
+                  "dataClassification": [
+                    "model-artifact"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-training",
+                "target": "process-nba"
+              },
+              {
+                "id": "edge-lake_to_pinpoint",
+                "data": {
+                  "label": "Data lake provides approved campaign audience",
+                  "protocol": "Data integration unspecified",
+                  "dataflow_id": -31,
+                  "description": "Consent-filtered customer segments are made available to Pinpoint.",
+                  "dataClassification": [
+                    "customer-segment",
+                    "recipient-address"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "datastore-lake",
+                "target": "process-pinpoint"
+              },
+              {
+                "id": "edge-pinpoint_to_customer",
+                "data": {
+                  "label": "Pinpoint delivers personalized email campaign",
+                  "protocol": "Email channel",
+                  "dataflow_id": -32,
+                  "description": "Pinpoint delivers approved campaign messages to customers; the delivery configuration is unspecified.",
+                  "dataClassification": [
+                    "campaign-content",
+                    "recipient-address"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-pinpoint",
+                "target": "humanActor-customer"
+              },
+              {
+                "id": "edge-lake_to_athena",
+                "data": {
+                  "label": "Athena queries email and outcome data",
+                  "protocol": "Query API",
+                  "dataflow_id": -33,
+                  "description": "Athena analyzes governed data in the enterprise lake.",
+                  "dataClassification": [
+                    "email-analytics",
+                    "customer-record"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "datastore-lake",
+                "target": "process-athena"
+              },
+              {
+                "id": "edge-athena_to_quicksight",
+                "data": {
+                  "label": "Athena supplies reporting results",
+                  "protocol": "AWS service integration",
+                  "dataflow_id": -34,
+                  "description": "Aggregated analysis is made available to QuickSight dashboards.",
+                  "dataClassification": [
+                    "email-analytics"
+                  ]
+                },
+                "type": "dataFlow",
+                "source": "process-athena",
+                "target": "process-quicksight"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "trustZone-external",
+                "data": {
+                  "label": "External Mail",
+                  "trustLevel": 20,
+                  "description": "Trust boundary for external mail."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 60,
+                  "y": 90
+                }
+              },
+              {
+                "id": "trustZone-ingress",
+                "data": {
+                  "label": "AWS Mail Ingress",
+                  "trustLevel": 45,
+                  "description": "Trust boundary for aws mail ingress."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 420,
+                  "y": 90
+                }
+              },
+              {
+                "id": "trustZone-routing",
+                "data": {
+                  "label": "Workflow and Agent Operations",
+                  "trustLevel": 60,
+                  "description": "Trust boundary for workflow and agent operations."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 780,
+                  "y": 90
+                }
+              },
+              {
+                "id": "trustZone-ml",
+                "data": {
+                  "label": "AI and Model Lifecycle",
+                  "trustLevel": 65,
+                  "description": "Trust boundary for ai and model lifecycle."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 1140,
+                  "y": 90
+                }
+              },
+              {
+                "id": "trustZone-data",
+                "data": {
+                  "label": "Enterprise Data",
+                  "trustLevel": 75,
+                  "description": "Trust boundary for enterprise data."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 1500,
+                  "y": 90
+                }
+              },
+              {
+                "id": "trustZone-insight",
+                "data": {
+                  "label": "Campaigns and Analytics",
+                  "trustLevel": 55,
+                  "description": "Trust boundary for campaigns and analytics."
+                },
+                "type": "trustZone",
+                "style": {
+                  "width": 325,
+                  "height": 1110
+                },
+                "position": {
+                  "x": 1860,
+                  "y": 90
+                }
+              },
+              {
+                "id": "humanActor-customer",
+                "data": {
+                  "label": "Customer Mail Sender / Recipient",
+                  "technology": "Email client",
+                  "description": "External customer sends a message and may receive an automated or agent-approved reply.",
+                  "component_id": 396,
+                  "classification": [
+                    "customer-email",
+                    "personal-data"
+                  ]
+                },
+                "type": "humanActor",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-external",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "systemActor-exchange",
+                "data": {
+                  "label": "Corporate Email Exchange",
+                  "technology": "Corporate mail exchange",
+                  "description": "Corporate mail exchange that receives the message before Amazon SES captures it; implementation and ownership are unspecified.",
+                  "component_id": 397,
+                  "classification": [
+                    "raw-email",
+                    "mail-headers"
+                  ]
+                },
+                "type": "systemActor",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-external",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "process-ses",
+                "data": {
+                  "label": "Amazon SES",
+                  "technology": "Amazon Simple Email Service",
+                  "description": "Receives inbound mail, writes raw mail to S3, emits the SNS notification, and sends outbound replies.",
+                  "component_id": 398,
+                  "classification": [
+                    "raw-email",
+                    "recipient-address"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ingress",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "datastore-raw_s3",
+                "data": {
+                  "label": "Raw Email S3 Bucket",
+                  "technology": "Amazon S3",
+                  "description": "Stores the raw inbound email payload and attachments for workflow retrieval.",
+                  "component_id": 399,
+                  "classification": [
+                    "raw-email",
+                    "attachments",
+                    "personal-data"
+                  ]
+                },
+                "type": "datastore",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ingress",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "process-sns",
+                "data": {
+                  "label": "Amazon SNS Notification Topic",
+                  "technology": "Amazon SNS",
+                  "description": "Notifies the Lambda trigger that a new email was received.",
+                  "component_id": 400,
+                  "classification": [
+                    "message-id",
+                    "object-location"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ingress",
+                "position": {
+                  "x": 28,
+                  "y": 329
+                }
+              },
+              {
+                "id": "process-lambda",
+                "data": {
+                  "label": "AWS Lambda Email Trigger",
+                  "technology": "AWS Lambda",
+                  "description": "Consumes the SNS notification and starts the email responder workflow.",
+                  "component_id": 401,
+                  "classification": [
+                    "message-id",
+                    "object-location"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-routing",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "process-workflow",
+                "data": {
+                  "label": "Email Responder Workflow",
+                  "technology": "Workflow implementation unspecified",
+                  "description": "Reads mail, calls language and model services, looks up enterprise data, decides whether to answer or route to a human, and records the outcome.",
+                  "component_id": 402,
+                  "classification": [
+                    "raw-email",
+                    "derived-intent",
+                    "customer-record"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-routing",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "process-queue",
+                "data": {
+                  "label": "Agent Work Queue",
+                  "technology": "Queue implementation unspecified",
+                  "description": "Holds messages requiring human review when confidence or completeness is insufficient.",
+                  "component_id": 403,
+                  "classification": [
+                    "raw-email",
+                    "draft-response",
+                    "customer-record"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-routing",
+                "position": {
+                  "x": 28,
+                  "y": 329
+                }
+              },
+              {
+                "id": "humanActor-agent",
+                "data": {
+                  "label": "Customer Service Agent",
+                  "technology": "Agent work environment unspecified",
+                  "description": "Reviews escalated messages and approves or edits a response.",
+                  "component_id": 404,
+                  "classification": [
+                    "raw-email",
+                    "customer-record"
+                  ]
+                },
+                "type": "humanActor",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-routing",
+                "position": {
+                  "x": 28,
+                  "y": 461
+                }
+              },
+              {
+                "id": "process-comprehend",
+                "data": {
+                  "label": "Amazon Comprehend",
+                  "technology": "Amazon Comprehend",
+                  "description": "Extracts language, sentiment, and keywords from email content.",
+                  "component_id": 405,
+                  "classification": [
+                    "email-content",
+                    "derived-sentiment"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "process-translate",
+                "data": {
+                  "label": "Amazon Translate",
+                  "technology": "Amazon Translate",
+                  "description": "Translates email content when needed for downstream interpretation or response.",
+                  "component_id": 406,
+                  "classification": [
+                    "email-content",
+                    "translated-content"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "process-intent",
+                "data": {
+                  "label": "SageMaker Intent Endpoint",
+                  "technology": "Amazon SageMaker AI endpoint",
+                  "description": "Hosts the intent extraction model used for routing.",
+                  "component_id": 407,
+                  "classification": [
+                    "email-content",
+                    "derived-intent"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 329
+                }
+              },
+              {
+                "id": "process-nba",
+                "data": {
+                  "label": "SageMaker Next Best Action Endpoint",
+                  "technology": "Amazon SageMaker AI endpoint",
+                  "description": "Hosts the next best action model used to guide a response or handoff.",
+                  "component_id": 408,
+                  "classification": [
+                    "derived-intent",
+                    "customer-context",
+                    "recommended-action"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 461
+                }
+              },
+              {
+                "id": "process-ground_truth",
+                "data": {
+                  "label": "SageMaker Ground Truth",
+                  "technology": "Amazon SageMaker AI Ground Truth",
+                  "description": "Collects reviewed labels from case outcomes for model improvement.",
+                  "component_id": 409,
+                  "classification": [
+                    "training-example",
+                    "human-label"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 593
+                }
+              },
+              {
+                "id": "process-training",
+                "data": {
+                  "label": "SageMaker Model Training",
+                  "technology": "Amazon SageMaker AI training",
+                  "description": "Trains and promotes revised intent and next best action models.",
+                  "component_id": 410,
+                  "classification": [
+                    "training-example",
+                    "model-artifact"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-ml",
+                "position": {
+                  "x": 28,
+                  "y": 725
+                }
+              },
+              {
+                "id": "datastore-lake",
+                "data": {
+                  "label": "Enterprise Data Lake",
+                  "technology": "Enterprise data lake implementation unspecified",
+                  "description": "Provides customer and case context to the workflow and data for retraining and analytics.",
+                  "component_id": 411,
+                  "classification": [
+                    "customer-record",
+                    "case-history",
+                    "training-example"
+                  ]
+                },
+                "type": "datastore",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-data",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "process-firehose",
+                "data": {
+                  "label": "Amazon Kinesis Data Firehose",
+                  "technology": "Amazon Kinesis Data Firehose",
+                  "description": "Receives workflow outcome events for delivery toward enterprise transactional data stores.",
+                  "component_id": 412,
+                  "classification": [
+                    "case-update",
+                    "customer-identifier"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-data",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "datastore-transactional",
+                "data": {
+                  "label": "Transactional Data Store",
+                  "technology": "Transactional store implementation unspecified",
+                  "description": "Stores customer case and response updates; the precise Firehose destination/integration must be validated.",
+                  "component_id": 413,
+                  "classification": [
+                    "customer-record",
+                    "case-update"
+                  ]
+                },
+                "type": "datastore",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-data",
+                "position": {
+                  "x": 28,
+                  "y": 329
+                }
+              },
+              {
+                "id": "process-pinpoint",
+                "data": {
+                  "label": "Amazon Pinpoint",
+                  "technology": "Amazon Pinpoint",
+                  "description": "Uses approved customer data for personalized email campaigns.",
+                  "component_id": 414,
+                  "classification": [
+                    "customer-segment",
+                    "recipient-address"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-insight",
+                "position": {
+                  "x": 28,
+                  "y": 65
+                }
+              },
+              {
+                "id": "process-athena",
+                "data": {
+                  "label": "Amazon Athena",
+                  "technology": "Amazon Athena",
+                  "description": "Queries collected email and outcome data for analysis.",
+                  "component_id": 415,
+                  "classification": [
+                    "customer-record",
+                    "email-analytics"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-insight",
+                "position": {
+                  "x": 28,
+                  "y": 197
+                }
+              },
+              {
+                "id": "process-quicksight",
+                "data": {
+                  "label": "Amazon QuickSight",
+                  "technology": "Amazon QuickSight",
+                  "description": "Displays email analytics and reports to authorized business users.",
+                  "component_id": 416,
+                  "classification": [
+                    "email-analytics",
+                    "customer-record"
+                  ]
+                },
+                "type": "process",
+                "style": {
+                  "width": 265,
+                  "height": 92
+                },
+                "parentId": "trustZone-insight",
+                "position": {
+                  "x": 28,
+                  "y": 329
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "bom-ref": "control-control-1",
+      "name": "Inbound sender authentication and anti-phishing",
+      "status": "recommended",
+      "description": "Validate SPF, DKIM, and DMARC alignment where available; scan attachment types and links; flag impersonation and preserve original authentication results for the agent.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-amazon-pinpoint-6",
+        "flow-corporate-exchange-delivers-email-to-ses-12",
+        "flow-customer-submits-email-to-corporate-exch-13",
+        "flow-pinpoint-delivers-personalized-email-cam-6",
+        "flow-agent-opens-escalated-email-case-2",
+        "asset-customer-service-agent-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-2",
+      "name": "Bounded safe email parsing",
+      "status": "recommended",
+      "description": "Treat MIME, HTML, headers, and attachments as hostile; constrain size and nesting; scan files and render agent-visible HTML safely.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-workflow-reads-raw-email-29",
+        "asset-raw-email-s3-bucket-16",
+        "flow-customer-submits-email-to-corporate-exch-13",
+        "flow-agent-opens-escalated-email-case-2",
+        "asset-customer-service-agent-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-3",
+      "name": "Private encrypted raw-mail bucket",
+      "status": "recommended",
+      "description": "Use S3 Block Public Access, narrowly scoped bucket and KMS policies, encryption, retention limits, access logging, and object versioning as appropriate.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-raw-email-s3-bucket-16",
+        "flow-workflow-reads-raw-email-29"
+      ]
+    },
+    {
+      "bom-ref": "control-control-4",
+      "name": "Authenticate and deduplicate email events",
+      "status": "recommended",
+      "description": "Restrict SNS publish and Lambda invoke policies to the intended SES/SNS resources; verify referenced object identity and tenant; deduplicate message IDs and constrain replay.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-sns-invokes-lambda-trigger-10",
+        "flow-lambda-starts-responder-workflow-1",
+        "asset-amazon-sns-notification-topic-9"
+      ]
+    },
+    {
+      "bom-ref": "control-control-5",
+      "name": "Least privilege workload identity",
+      "status": "recommended",
+      "description": "Give SES, Lambda, workflow, model, analytics, and training roles only required actions and resource ARNs; separate read, send, label, deploy, and campaign privileges.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "asset-aws-lambda-email-trigger-1",
+        "asset-amazon-kinesis-data-firehose-5",
+        "asset-sagemaker-model-training-19",
+        "flow-workflow-reads-raw-email-29",
+        "flow-sns-invokes-lambda-trigger-10",
+        "asset-amazon-ses-8",
+        "asset-amazon-pinpoint-6",
+        "asset-raw-email-s3-bucket-16",
+        "flow-lambda-starts-responder-workflow-1",
+        "asset-amazon-sns-notification-topic-9",
+        "asset-transactional-data-store-21",
+        "flow-workflow-writes-response-outcome-event-18",
+        "asset-enterprise-data-lake-15",
+        "flow-pinpoint-delivers-personalized-email-cam-6"
+      ]
+    },
+    {
+      "bom-ref": "control-control-6",
+      "name": "Confidence and human review gate",
+      "status": "recommended",
+      "description": "Require explicit confidence, completeness, sensitive-topic, and transaction-impact rules; fail closed to an agent queue for ambiguous, sensitive, or high-impact requests.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "asset-amazon-translate-10",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-sagemaker-next-best-action-endpoint-20",
+        "asset-sagemaker-intent-endpoint-18",
+        "asset-amazon-comprehend-4",
+        "flow-corporate-exchange-delivers-email-to-ses-12",
+        "flow-workflow-writes-response-outcome-event-18",
+        "flow-workflow-looks-up-enterprise-context-21"
+      ]
+    },
+    {
+      "bom-ref": "control-control-7",
+      "name": "Untrusted email and model output isolation",
+      "status": "recommended",
+      "description": "Treat email text, extracted entities, and model predictions as untrusted data; allowlist workflow actions; validate structured outputs before lookups, replies, or case updates.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-enterprise-data-lake-15",
+        "flow-workflow-writes-response-outcome-event-18",
+        "flow-data-lake-returns-customer-and-case-cont-27",
+        "flow-workflow-looks-up-enterprise-context-21"
+      ]
+    },
+    {
+      "bom-ref": "control-control-8",
+      "name": "Outbound recipient and content validation",
+      "status": "recommended",
+      "description": "Bind the reply recipient to the validated case identity, restrict To/Cc/Bcc and template variables, filter secrets and personal data, and prevent automatic replies to suspicious routing addresses.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "asset-amazon-translate-10",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-enterprise-data-lake-15",
+        "asset-sagemaker-next-best-action-endpoint-20",
+        "asset-sagemaker-intent-endpoint-18",
+        "asset-amazon-comprehend-4",
+        "flow-corporate-exchange-delivers-email-to-ses-12",
+        "flow-workflow-writes-response-outcome-event-18",
+        "flow-data-lake-returns-customer-and-case-cont-27",
+        "flow-workflow-looks-up-enterprise-context-21"
+      ]
+    },
+    {
+      "bom-ref": "control-control-9",
+      "name": "Customer-scoped data lake authorization",
+      "status": "recommended",
+      "description": "Bind lookups to the authenticated case and customer; use row/object-level access, purpose limits, data minimization, and audit logs.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-enterprise-data-lake-15",
+        "flow-athena-supplies-reporting-results-3",
+        "flow-athena-queries-email-and-outcome-data-25",
+        "flow-workflow-writes-response-outcome-event-18",
+        "flow-data-lake-returns-customer-and-case-cont-27",
+        "flow-workflow-looks-up-enterprise-context-21",
+        "asset-amazon-quicksight-7"
+      ]
+    },
+    {
+      "bom-ref": "control-control-10",
+      "name": "Model and feature validation",
+      "status": "recommended",
+      "description": "Validate feature bounds, model confidence calibration, drift, and unsafe action classes; keep model outputs advisory until policy checks pass.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-amazon-translate-10",
+        "asset-sagemaker-next-best-action-endpoint-20",
+        "flow-workflow-sends-approved-automatic-reply--19",
+        "asset-sagemaker-intent-endpoint-18",
+        "asset-amazon-comprehend-4"
+      ]
+    },
+    {
+      "bom-ref": "control-control-11",
+      "name": "Reviewed labels and controlled model promotion",
+      "status": "recommended",
+      "description": "Quarantine training candidates, use reviewer separation and label quality checks, sign/version artifacts, evaluate regressions, and require approval before endpoint promotion.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-training-promotes-validated-action-model-33",
+        "asset-sagemaker-ground-truth-17",
+        "flow-ground-truth-supplies-approved-labels-30",
+        "flow-training-promotes-validated-intent-model-32"
+      ]
+    },
+    {
+      "bom-ref": "control-control-12",
+      "name": "Agent queue access control and audit",
+      "status": "recommended",
+      "description": "Enforce per-team case assignment, strong agent authentication, attachment isolation, redaction, and an audit trail for opening, editing, and approving replies.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-sagemaker-ground-truth-17",
+        "flow-training-promotes-validated-action-model-33",
+        "flow-ground-truth-supplies-approved-labels-30",
+        "flow-customer-submits-email-to-corporate-exch-13",
+        "flow-training-promotes-validated-intent-model-32",
+        "flow-agent-opens-escalated-email-case-2",
+        "asset-customer-service-agent-13"
+      ]
+    },
+    {
+      "bom-ref": "control-control-13",
+      "name": "Outcome event integrity and reconciliation",
+      "status": "recommended",
+      "description": "Validate Firehose schema, idempotency, destination mapping, and delivery failures; reconcile accepted events with transactional records and alert on missing updates.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-amazon-kinesis-data-firehose-5",
+        "flow-workflow-writes-response-outcome-event-18",
+        "asset-transactional-data-store-21"
+      ]
+    },
+    {
+      "bom-ref": "control-control-14",
+      "name": "Inbound rate and spend controls",
+      "status": "recommended",
+      "description": "Use SES receipt filtering, quotas, per-sender throttles, workflow concurrency limits, bounded retries, and alarms for unusual message volume or model invocation costs.",
+      "category": "preventive",
+      "appliesTo": [
+        "asset-email-responder-workflow-14",
+        "asset-aws-lambda-email-trigger-1",
+        "flow-workflow-reads-raw-email-29",
+        "flow-sns-invokes-lambda-trigger-10",
+        "asset-amazon-ses-8",
+        "asset-raw-email-s3-bucket-16",
+        "flow-customer-submits-email-to-corporate-exch-13",
+        "flow-lambda-starts-responder-workflow-1",
+        "asset-amazon-sns-notification-topic-9",
+        "asset-agent-work-queue-2",
+        "flow-agent-opens-escalated-email-case-2"
+      ]
+    },
+    {
+      "bom-ref": "control-control-15",
+      "name": "End-to-end audit and anomaly detection",
+      "status": "recommended",
+      "description": "Correlate SES message ID, S3 object, SNS event, Lambda invocation, model decisions, agent approval, outbound recipient, IAM changes, and data exports without logging full sensitive payloads.",
+      "category": "detective",
+      "appliesTo": [
+        "asset-aws-lambda-email-trigger-1",
+        "asset-raw-email-s3-bucket-16",
+        "flow-workflow-writes-response-outcome-event-18",
+        "asset-amazon-kinesis-data-firehose-5",
+        "flow-athena-supplies-reporting-results-3",
+        "asset-enterprise-data-lake-15",
+        "flow-ground-truth-supplies-approved-labels-30",
+        "asset-amazon-quicksight-7",
+        "asset-email-responder-workflow-14",
+        "flow-workflow-reads-raw-email-29",
+        "flow-customer-submits-email-to-corporate-exch-13",
+        "asset-sagemaker-ground-truth-17",
+        "asset-sagemaker-model-training-19",
+        "flow-training-promotes-validated-action-model-33",
+        "asset-amazon-ses-8",
+        "asset-amazon-pinpoint-6",
+        "flow-athena-queries-email-and-outcome-data-25",
+        "flow-training-promotes-validated-intent-model-32",
+        "asset-transactional-data-store-21",
+        "asset-agent-work-queue-2",
+        "flow-pinpoint-delivers-personalized-email-cam-6"
+      ]
+    },
+    {
+      "bom-ref": "control-control-16",
+      "name": "Govern analytics and campaigns",
+      "status": "recommended",
+      "description": "Minimize or aggregate email data for Athena and QuickSight; enforce dashboard RBAC, export limits, campaign consent and suppression lists, and audience review.",
+      "category": "preventive",
+      "appliesTo": [
+        "flow-athena-supplies-reporting-results-3",
+        "asset-amazon-pinpoint-6",
+        "flow-athena-queries-email-and-outcome-data-25",
+        "flow-pinpoint-delivers-personalized-email-cam-6",
+        "asset-amazon-quicksight-7"
+      ]
+    },
+    {
+      "bom-ref": "control-control-17",
+      "name": "Recover raw mail and case data",
+      "status": "recommended",
+      "description": "Apply versioning or backups, retention and restore tests to the raw-email and case stores; separate delete permissions and alert on bulk deletes.",
+      "category": "corrective",
+      "appliesTo": [
+        "asset-enterprise-data-lake-15",
+        "asset-raw-email-s3-bucket-16",
+        "asset-transactional-data-store-21"
+      ]
+    }
+  ],
+  "threats": {
+    "threats": [
+      {
+        "bom-ref": "threat-compromised-cloud-role-gains-broader-res-1",
+        "name": "Compromised cloud role gains broader responder privileges",
+        "description": "An attacker uses valid AWS credentials to alter IAM role permissions, gaining access to raw mail, outbound SES, model deployment, or campaign controls.",
+        "affectedAssets": [
+          "asset-aws-lambda-email-trigger-1",
+          "asset-amazon-ses-8",
+          "asset-email-responder-workflow-14",
+          "asset-sagemaker-model-training-19"
+        ],
+        "mitigations": [
+          "control-control-5",
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-email-flood-exhausts-processing-and-revi-2",
+        "name": "Email flood exhausts processing and review capacity",
+        "description": "A large volume of incoming messages drives SES notifications, Lambda invocations, model calls, and agent queue backlog beyond capacity or budget.",
+        "affectedAssets": [
+          "asset-aws-lambda-email-trigger-1",
+          "asset-agent-work-queue-2",
+          "asset-amazon-ses-8",
+          "asset-email-responder-workflow-14",
+          "flow-customer-submits-email-to-corporate-exch-13"
+        ],
+        "mitigations": [
+          "control-control-15",
+          "control-control-14"
+        ]
+      },
+      {
+        "bom-ref": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "name": "Model error auto-sends a harmful or incomplete response",
+        "description": "Adversarial wording, translation error, stale model, or uncalibrated confidence causes an incorrect high-confidence action and bypasses human review.",
+        "affectedAssets": [
+          "asset-amazon-comprehend-4",
+          "asset-amazon-translate-10",
+          "asset-sagemaker-intent-endpoint-18",
+          "asset-sagemaker-next-best-action-endpoint-20",
+          "flow-workflow-sends-approved-automatic-reply--19"
+        ],
+        "mitigations": [
+          "control-control-8",
+          "control-control-6",
+          "control-control-10"
+        ]
+      },
+      {
+        "bom-ref": "threat-outcome-stream-corrupts-transactional-ca-4",
+        "name": "Outcome stream corrupts transactional case state",
+        "description": "A compromised workflow or invalid Firehose event changes a case owner, status, or response history; failed delivery can leave the case record inconsistent.",
+        "affectedAssets": [
+          "asset-amazon-kinesis-data-firehose-5",
+          "asset-transactional-data-store-21",
+          "flow-workflow-writes-response-outcome-event-18"
+        ],
+        "mitigations": [
+          "control-control-13",
+          "control-control-5",
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-campaign-access-is-used-to-send-phishing-5",
+        "name": "Campaign access is used to send phishing messages",
+        "description": "A compromised Pinpoint role sends attacker-crafted phishing links to the customer audience under the organization's sender identity.",
+        "affectedAssets": [
+          "asset-amazon-pinpoint-6",
+          "flow-pinpoint-delivers-personalized-email-cam-6"
+        ],
+        "mitigations": [
+          "control-control-16",
+          "control-control-5",
+          "control-control-15",
+          "control-control-1"
+        ]
+      },
+      {
+        "bom-ref": "threat-analytics-exports-expose-sensitive-mail--6",
+        "name": "Analytics exports expose sensitive mail content",
+        "description": "Overly broad Athena queries or QuickSight sharing reveals raw email text, customer records, or derived sensitive attributes to unintended viewers.",
+        "affectedAssets": [
+          "asset-amazon-quicksight-7",
+          "flow-athena-supplies-reporting-results-3",
+          "flow-athena-queries-email-and-outcome-data-25"
+        ],
+        "mitigations": [
+          "control-control-16",
+          "control-control-9",
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-forged-or-replayed-receipt-event-starts--7",
+        "name": "Forged or replayed receipt event starts unauthorized work",
+        "description": "An overly broad SNS or Lambda policy allows an actor to inject or replay a message pointer, causing duplicate responses or retrieval of an unintended S3 object.",
+        "affectedAssets": [
+          "asset-amazon-sns-notification-topic-9",
+          "flow-lambda-starts-responder-workflow-1",
+          "flow-sns-invokes-lambda-trigger-10"
+        ],
+        "mitigations": [
+          "control-control-5",
+          "control-control-4",
+          "control-control-14"
+        ]
+      },
+      {
+        "bom-ref": "threat-malicious-email-reaches-a-human-agent-8",
+        "name": "Malicious email reaches a human agent",
+        "description": "An attacker targets an agent with a message containing a malicious attachment or link. If the case is escalated, the agent may open it and compromise their workstation or session.",
+        "affectedAssets": [
+          "asset-customer-service-agent-13",
+          "flow-agent-opens-escalated-email-case-2",
+          "flow-customer-submits-email-to-corporate-exch-13"
+        ],
+        "mitigations": [
+          "control-control-12",
+          "control-control-1",
+          "control-control-2"
+        ]
+      },
+      {
+        "bom-ref": "threat-sender-impersonation-misroutes-a-case-or-9",
+        "name": "Sender impersonation misroutes a case or reply",
+        "description": "A forged From or Reply-To identity causes the workflow to associate a message with the wrong customer or send private content to an attacker-controlled address.",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14",
+          "flow-corporate-exchange-delivers-email-to-ses-12",
+          "flow-workflow-sends-approved-automatic-reply--19"
+        ],
+        "mitigations": [
+          "control-control-8",
+          "control-control-6",
+          "control-control-1"
+        ]
+      },
+      {
+        "bom-ref": "threat-untrusted-email-parameters-drive-unautho-10",
+        "name": "Untrusted email parameters drive unauthorized actions",
+        "description": "If email-supplied identifiers or model predictions are treated as authority, the workflow may query another customer's records, update the wrong case, or send an unapproved reply. This depends on implementation-specific parsing and policy logic.",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14",
+          "flow-workflow-writes-response-outcome-event-18",
+          "flow-workflow-sends-approved-automatic-reply--19",
+          "flow-workflow-looks-up-enterprise-context-21"
+        ],
+        "mitigations": [
+          "control-control-9",
+          "control-control-8",
+          "control-control-6",
+          "control-control-7"
+        ]
+      },
+      {
+        "bom-ref": "threat-responder-retrieves-another-customers-da-11",
+        "name": "Responder retrieves another customer's data",
+        "description": "A manipulated identifier or over-broad lake permission returns records outside the message's customer and case scope; a reply or agent view then reveals them.",
+        "affectedAssets": [
+          "asset-enterprise-data-lake-15",
+          "flow-workflow-looks-up-enterprise-context-21",
+          "flow-data-lake-returns-customer-and-case-cont-27"
+        ],
+        "mitigations": [
+          "control-control-9",
+          "control-control-8",
+          "control-control-7"
+        ]
+      },
+      {
+        "bom-ref": "threat-raw-mail-or-case-history-is-deleted-12",
+        "name": "Raw mail or case history is deleted",
+        "description": "An attacker using delete-capable cloud credentials removes raw messages or case data, preventing response, investigation, and retraining.",
+        "affectedAssets": [
+          "asset-enterprise-data-lake-15",
+          "asset-raw-email-s3-bucket-16",
+          "asset-transactional-data-store-21"
+        ],
+        "mitigations": [
+          "control-control-5",
+          "control-control-15",
+          "control-control-17"
+        ]
+      },
+      {
+        "bom-ref": "threat-hostile-mime-or-attachment-payload-abuse-13",
+        "name": "Hostile MIME or attachment payload abuses processing",
+        "description": "A crafted MIME structure, oversized attachment, or embedded active content causes parser failure, excessive work, or unsafe rendering in the workflow or agent queue.",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16",
+          "flow-agent-opens-escalated-email-case-2",
+          "flow-workflow-reads-raw-email-29"
+        ],
+        "mitigations": [
+          "control-control-14",
+          "control-control-2"
+        ]
+      },
+      {
+        "bom-ref": "threat-raw-email-is-exposed-from-cloud-storage-14",
+        "name": "Raw email is exposed from cloud storage",
+        "description": "A public or over-broad S3 policy, or compromised cloud role, permits bulk collection of raw emails and attachments.",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16",
+          "flow-workflow-reads-raw-email-29"
+        ],
+        "mitigations": [
+          "control-control-5",
+          "control-control-3",
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-raw-mail-is-transferred-to-an-outside-aw-15",
+        "name": "Raw mail is transferred to an outside AWS account",
+        "description": "An attacker with write access to bucket policy or copy permissions shares or copies stored email into an attacker-controlled cloud account.",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16"
+        ],
+        "mitigations": [
+          "control-control-5",
+          "control-control-3",
+          "control-control-15"
+        ]
+      },
+      {
+        "bom-ref": "threat-poisoned-labels-alter-future-model-decis-16",
+        "name": "Poisoned labels alter future model decisions",
+        "description": "An attacker or compromised reviewer changes stored training examples or labels so a later model version systematically misclassifies messages or recommends unsafe actions.",
+        "affectedAssets": [
+          "asset-sagemaker-ground-truth-17",
+          "flow-ground-truth-supplies-approved-labels-30",
+          "flow-training-promotes-validated-intent-model-32",
+          "flow-training-promotes-validated-action-model-33"
+        ],
+        "mitigations": [
+          "control-control-11",
+          "control-control-15",
+          "control-control-12"
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "bom-ref": "scenario-scenario-1",
+        "threat": "threat-compromised-cloud-role-gains-broader-res-1",
+        "affectedAssets": [
+          "asset-aws-lambda-email-trigger-1"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-2",
+        "threat": "threat-compromised-cloud-role-gains-broader-res-1",
+        "affectedAssets": [
+          "asset-amazon-ses-8"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-3",
+        "threat": "threat-compromised-cloud-role-gains-broader-res-1",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-4",
+        "threat": "threat-compromised-cloud-role-gains-broader-res-1",
+        "affectedAssets": [
+          "asset-sagemaker-model-training-19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-5",
+        "threat": "threat-email-flood-exhausts-processing-and-revi-2",
+        "affectedAssets": [
+          "asset-aws-lambda-email-trigger-1"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-6",
+        "threat": "threat-email-flood-exhausts-processing-and-revi-2",
+        "affectedAssets": [
+          "asset-agent-work-queue-2"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-7",
+        "threat": "threat-email-flood-exhausts-processing-and-revi-2",
+        "affectedAssets": [
+          "asset-amazon-ses-8"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-8",
+        "threat": "threat-email-flood-exhausts-processing-and-revi-2",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-9",
+        "threat": "threat-email-flood-exhausts-processing-and-revi-2",
+        "affectedAssets": [
+          "flow-customer-submits-email-to-corporate-exch-13"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-10",
+        "threat": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "affectedAssets": [
+          "asset-amazon-comprehend-4"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-11",
+        "threat": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "affectedAssets": [
+          "asset-amazon-translate-10"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-12",
+        "threat": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "affectedAssets": [
+          "asset-sagemaker-intent-endpoint-18"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-13",
+        "threat": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "affectedAssets": [
+          "asset-sagemaker-next-best-action-endpoint-20"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-14",
+        "threat": "threat-model-error-auto-sends-a-harmful-or-inco-3",
+        "affectedAssets": [
+          "flow-workflow-sends-approved-automatic-reply--19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-15",
+        "threat": "threat-outcome-stream-corrupts-transactional-ca-4",
+        "affectedAssets": [
+          "asset-amazon-kinesis-data-firehose-5"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-16",
+        "threat": "threat-outcome-stream-corrupts-transactional-ca-4",
+        "affectedAssets": [
+          "asset-transactional-data-store-21"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-17",
+        "threat": "threat-outcome-stream-corrupts-transactional-ca-4",
+        "affectedAssets": [
+          "flow-workflow-writes-response-outcome-event-18"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-18",
+        "threat": "threat-campaign-access-is-used-to-send-phishing-5",
+        "affectedAssets": [
+          "asset-amazon-pinpoint-6"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-19",
+        "threat": "threat-campaign-access-is-used-to-send-phishing-5",
+        "affectedAssets": [
+          "flow-pinpoint-delivers-personalized-email-cam-6"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-20",
+        "threat": "threat-analytics-exports-expose-sensitive-mail--6",
+        "affectedAssets": [
+          "asset-amazon-quicksight-7"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-21",
+        "threat": "threat-analytics-exports-expose-sensitive-mail--6",
+        "affectedAssets": [
+          "flow-athena-supplies-reporting-results-3"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-22",
+        "threat": "threat-analytics-exports-expose-sensitive-mail--6",
+        "affectedAssets": [
+          "flow-athena-queries-email-and-outcome-data-25"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-23",
+        "threat": "threat-forged-or-replayed-receipt-event-starts--7",
+        "affectedAssets": [
+          "asset-amazon-sns-notification-topic-9"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-24",
+        "threat": "threat-forged-or-replayed-receipt-event-starts--7",
+        "affectedAssets": [
+          "flow-lambda-starts-responder-workflow-1"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-25",
+        "threat": "threat-forged-or-replayed-receipt-event-starts--7",
+        "affectedAssets": [
+          "flow-sns-invokes-lambda-trigger-10"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-26",
+        "threat": "threat-malicious-email-reaches-a-human-agent-8",
+        "affectedAssets": [
+          "asset-customer-service-agent-13"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-27",
+        "threat": "threat-malicious-email-reaches-a-human-agent-8",
+        "affectedAssets": [
+          "flow-agent-opens-escalated-email-case-2"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-28",
+        "threat": "threat-malicious-email-reaches-a-human-agent-8",
+        "affectedAssets": [
+          "flow-customer-submits-email-to-corporate-exch-13"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-29",
+        "threat": "threat-sender-impersonation-misroutes-a-case-or-9",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-30",
+        "threat": "threat-sender-impersonation-misroutes-a-case-or-9",
+        "affectedAssets": [
+          "flow-corporate-exchange-delivers-email-to-ses-12"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-31",
+        "threat": "threat-sender-impersonation-misroutes-a-case-or-9",
+        "affectedAssets": [
+          "flow-workflow-sends-approved-automatic-reply--19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-32",
+        "threat": "threat-untrusted-email-parameters-drive-unautho-10",
+        "affectedAssets": [
+          "asset-email-responder-workflow-14"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-33",
+        "threat": "threat-untrusted-email-parameters-drive-unautho-10",
+        "affectedAssets": [
+          "flow-workflow-writes-response-outcome-event-18"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-34",
+        "threat": "threat-untrusted-email-parameters-drive-unautho-10",
+        "affectedAssets": [
+          "flow-workflow-sends-approved-automatic-reply--19"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-35",
+        "threat": "threat-untrusted-email-parameters-drive-unautho-10",
+        "affectedAssets": [
+          "flow-workflow-looks-up-enterprise-context-21"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-36",
+        "threat": "threat-responder-retrieves-another-customers-da-11",
+        "affectedAssets": [
+          "asset-enterprise-data-lake-15"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-37",
+        "threat": "threat-responder-retrieves-another-customers-da-11",
+        "affectedAssets": [
+          "flow-workflow-looks-up-enterprise-context-21"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-38",
+        "threat": "threat-responder-retrieves-another-customers-da-11",
+        "affectedAssets": [
+          "flow-data-lake-returns-customer-and-case-cont-27"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-39",
+        "threat": "threat-raw-mail-or-case-history-is-deleted-12",
+        "affectedAssets": [
+          "asset-enterprise-data-lake-15"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-40",
+        "threat": "threat-raw-mail-or-case-history-is-deleted-12",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-41",
+        "threat": "threat-raw-mail-or-case-history-is-deleted-12",
+        "affectedAssets": [
+          "asset-transactional-data-store-21"
+        ],
+        "riskScore": {
+          "level": "medium"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-42",
+        "threat": "threat-hostile-mime-or-attachment-payload-abuse-13",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-43",
+        "threat": "threat-hostile-mime-or-attachment-payload-abuse-13",
+        "affectedAssets": [
+          "flow-agent-opens-escalated-email-case-2"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-44",
+        "threat": "threat-hostile-mime-or-attachment-payload-abuse-13",
+        "affectedAssets": [
+          "flow-workflow-reads-raw-email-29"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-45",
+        "threat": "threat-raw-email-is-exposed-from-cloud-storage-14",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-46",
+        "threat": "threat-raw-email-is-exposed-from-cloud-storage-14",
+        "affectedAssets": [
+          "flow-workflow-reads-raw-email-29"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-47",
+        "threat": "threat-raw-mail-is-transferred-to-an-outside-aw-15",
+        "affectedAssets": [
+          "asset-raw-email-s3-bucket-16"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-48",
+        "threat": "threat-poisoned-labels-alter-future-model-decis-16",
+        "affectedAssets": [
+          "asset-sagemaker-ground-truth-17"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-49",
+        "threat": "threat-poisoned-labels-alter-future-model-decis-16",
+        "affectedAssets": [
+          "flow-ground-truth-supplies-approved-labels-30"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-50",
+        "threat": "threat-poisoned-labels-alter-future-model-decis-16",
+        "affectedAssets": [
+          "flow-training-promotes-validated-intent-model-32"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      },
+      {
+        "bom-ref": "scenario-scenario-51",
+        "threat": "threat-poisoned-labels-alter-future-model-decis-16",
+        "affectedAssets": [
+          "flow-training-promotes-validated-action-model-33"
+        ],
+        "riskScore": {
+          "level": "high"
+        }
+      }
+    ]
+  }
+}

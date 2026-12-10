@@ -1,0 +1,116 @@
+@startuml Catshop_Component
+' Reconstructed from the supplied C4 context, container and component views.
+' Packages are logical groupings, not proven security or deployment boundaries.
+' Relationships represent usage/dependencies, not a complete runtime trace.
+
+title Cat Supplies Shop - UML Component Diagram
+
+top to bottom direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Customer
+actor "Premium Customer" as Premium
+actor Staff
+actor "IT Admin" as Admin
+
+component "Payment Service" as Payment <<external>>
+
+package "Cat Supplies Shop System" {
+
+  component "Customer Web Application\nReactJS" as Storefront
+  component "Back-Office Web Application\nReactJS" as BackOffice
+
+  package "Shopping API - Python Flask" {
+
+    component "App\nRegisters routes" as App
+
+    component "Authentication Routes" as AuthRoutes
+    component "Account Routes" as AccountRoutes
+    component "Product Routes" as ProductRoutes
+    component "Cart Routes" as CartRoutes
+
+    component "Authentication Controller" as AuthController
+    component "Account Controller" as AccountController
+    component "Product Controller" as ProductController
+    component "Cart Controller" as CartController
+    component "Checkout Service" as Checkout
+
+    component "Account Model" as AccountModel
+    component "Product Model" as ProductModel
+    component "Cart Model" as CartModel
+  }
+
+  package "Loyalty Service - FastAPI" {
+
+    component "Loyalty Point Service" as Points
+    component "Lucky Draw Game Service" as Draw
+
+    database "Loyalty and Ticket Points Database\nSQLite" as LoyaltyDB
+  }
+
+  database "Main App Database\nPostgreSQL" as MainDB
+}
+
+' User-facing applications
+Customer --> Storefront : uses
+Premium --> Storefront : uses
+Staff --> BackOffice : uses
+Admin --> BackOffice : uses
+
+' Frontend-to-backend dependencies
+Storefront ..> App : API calls\nJSON / HTTPS
+BackOffice ..> App : API calls\nJSON / HTTPS
+
+' Route registration
+App ..> AuthRoutes : registers
+App ..> AccountRoutes : registers
+App ..> ProductRoutes : registers
+App ..> CartRoutes : registers
+App ..> Checkout : /webhooks/payment
+
+' Route-to-controller dependencies
+AuthRoutes ..> AuthController : uses
+AccountRoutes ..> AccountController : uses
+ProductRoutes ..> ProductController : uses
+CartRoutes ..> CartController : uses
+
+' Controller-to-model dependencies
+AuthController ..> AccountModel : uses
+AccountController ..> AccountModel : uses
+ProductController ..> ProductModel : uses
+CartController ..> CartModel : uses
+
+' Checkout
+CartController ..> Checkout : /checkout
+Checkout ..> Payment : requests payment\nHTTPS
+
+' Application persistence
+AccountModel ..> MainDB : reads / writes\nvia SQLAlchemy
+ProductModel ..> MainDB : reads / writes\nvia SQLAlchemy
+CartModel ..> MainDB : reads / writes\nvia SQLAlchemy
+
+' Loyalty and lucky-draw functionality
+App ..> Points : /account/points\n/account/points/history
+App ..> Draw : /draw/buy-ticket\n/draw/spin\n/draw/tickets\n/draw/history
+
+Points ..> LoyaltyDB : reads / writes
+Draw ..> LoyaltyDB : reads / writes
+
+note right of Checkout
+  The source identifies /checkout and
+  /webhooks/payment. It does not specify
+  callback authentication, replay handling,
+  or the exact payment state machine.
+end note
+
+note bottom of MainDB
+  The supplied component view separates
+  the PostgreSQL application database
+  from the loyalty service's SQLite database.
+
+  Database privileges are not shown here.
+end note
+
+@enduml
